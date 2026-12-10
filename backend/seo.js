@@ -62,7 +62,7 @@ function pageSeo(path, settings, products = []) {
       ...(image ? { image } : {}),
       ...(product.sku ? { sku: product.sku } : {}),
       ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
-      ...(Number.isFinite(Number(product.price)) ? { offers: {
+      ...(Number.isFinite(Number(product.price)) && Number(product.price) > 0 ? { offers: {
         '@type': 'Offer', url: canonical, priceCurrency: 'BRL', price: Number(product.price).toFixed(2),
         availability: Number(product.stock) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       } } : {}),

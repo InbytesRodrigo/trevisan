@@ -18,6 +18,10 @@ const getBody = async (request) => {
   try { return await request.json(); } catch { return {}; }
 };
 const safeId = (value) => String(value || '').slice(0, 100);
+const renameSolutions = (solutions) => (Array.isArray(solutions) ? solutions : []).map((solution) => ({
+  ...solution,
+  subtitle: String(solution.subtitle || '').replace(/^Trevi/, 'TSI'),
+}));
 
 async function permission(request, role = 'seller') {
   const user = await currentUser(request);
@@ -51,7 +55,9 @@ export default async function handler(request) {
     if (method === 'GET' && path === '/health') return json({ ok: true, storage: 'netlify-database' });
 
     if (method === 'GET' && path === '/settings') {
-      return json({ ...defaultSettings(), ...await getSingleton('settings') });
+      const settings = { ...defaultSettings(), ...await getSingleton('settings') };
+      if (!settings.textPriceFallback || settings.textPriceFallback === 'Sob consulta') settings.textPriceFallback = 'Consulte valores';
+      return json(settings);
     }
     if (method === 'PUT' && path === '/settings') {
       const { user, error } = await permission(request, 'admin'); if (error) return error;
@@ -88,7 +94,10 @@ export default async function handler(request) {
     }
 
     for (const collection of ['products', 'solutions', 'segments']) {
-      if (method === 'GET' && path === `/${collection}`) return json(await getSingleton(collection));
+      if (method === 'GET' && path === `/${collection}`) {
+        const data = await getSingleton(collection);
+        return json(collection === 'solutions' ? renameSolutions(data) : data);
+      }
       if (collection === 'solutions' && method === 'PUT' && path === '/solutions') {
         const { error } = await permission(request, 'admin'); if (error) return error;
         const body = await getBody(request);

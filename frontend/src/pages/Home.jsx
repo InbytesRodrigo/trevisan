@@ -20,6 +20,10 @@ Smartphones e Tablets
 Impressoras Termicas e Coletores
 Videoconferencia`;
 
+const PRICE_ON_REQUEST = 'Consulte valores';
+const hasPrice = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+const formatPrice = (value) => Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
 export default function Home() {
   const { settings, products, solutions, segments } = useApp();
   const s = settings || {};
@@ -156,13 +160,21 @@ export default function Home() {
       </header>
 
       <section className="hero" style={heroStyle}>
-        <div className="container hero-content">
-          <h1>{s.heroTitle || 'Há 10 anos, líder em outsourcing de equipamentos de TI'}</h1>
-          <p>{s.heroSubtitle}</p>
-          <a className="btn-cta" href="#contato">
-            {s.heroCta || 'Conte com nossas solucoes'}
-            <span>→</span>
-          </a>
+        <div className="container hero-layout">
+          <div className="hero-content">
+            <h1>{s.heroTitle || 'Há 10 anos, líder em outsourcing de equipamentos de TI'}</h1>
+            <p>{s.heroSubtitle}</p>
+            <a className="btn-cta" href="#contato">
+              {s.heroCta || 'Conte com nossas solucoes'}
+              <span>→</span>
+            </a>
+          </div>
+          <div className="hero-seal" role="img" aria-label="Empresa desde 2009">
+            <span className="hero-seal-top">Empresa</span>
+            <span className="hero-seal-line" aria-hidden="true" />
+            <span className="hero-seal-from">desde</span>
+            <strong className="hero-seal-year">2009</strong>
+          </div>
         </div>
       </section>
 
@@ -223,7 +235,7 @@ export default function Home() {
                       </button>
                     )}
                     <div className="prod-foot">
-                      <div className="prod-meta">{typeof p.price === 'number' ? p.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : p.price || s.textPriceFallback || 'Sob consulta'}</div>
+                      <div className="prod-meta">{hasPrice(p.price) ? formatPrice(p.price) : (s.textPriceFallback || PRICE_ON_REQUEST)}</div>
                       <Link className="link-more" data-track={`Produto em destaque: ${p.name}`} to={catalogHighlights.length ? `/equipamentos/${encodeURIComponent(p.id)}` : '/equipamentos'}>{s.textProductMore || 'Ver equipamento'} →</Link>
                     </div>
                   </div>

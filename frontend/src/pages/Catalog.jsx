@@ -14,6 +14,14 @@ const categories = [
 
 const emptyFilters = { type: [], format: [], volume: '' };
 const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const hasPrice = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+const priceLabel = (value) => (hasPrice(value) ? money(Number(value)) : 'Consulte valores');
+const byPrice = (a, b, direction) => {
+  if (!hasPrice(a.price) && !hasPrice(b.price)) return 0;
+  if (!hasPrice(a.price)) return 1;
+  if (!hasPrice(b.price)) return -1;
+  return direction * (Number(a.price) - Number(b.price));
+};
 const imageFor = (product) => product.image || 'https://placehold.co/400x400/eef2fb/1f2a44?text=Sem+imagem';
 
 function readCart() {
@@ -110,17 +118,19 @@ export default function Catalog() {
         && (!filters.format.length || filters.format.includes(attributes.formato))
         && (!filters.volume || Number(attributes.volume_pagina) >= Number(filters.volume));
     });
-    if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
-    if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+    if (sort === 'price_asc') list.sort((a, b) => byPrice(a, b, 1));
+    if (sort === 'price_desc') list.sort((a, b) => byPrice(a, b, -1));
     if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
     if (sort === 'recent') list.sort((a, b) => b.createdAt - a.createdAt || b.id - a.id);
     return list;
   }, [catalogProducts, category, filters, search, sort]);
 
   const count = cart.reduce((total, item) => total + item.qty, 0);
-  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const cartHasUnpriced = cart.some((item) => !hasPrice(item.price));
+  const total = cart.reduce((sum, item) => sum + (hasPrice(item.price) ? Number(item.price) * item.qty : 0), 0);
   const checkoutItems = directProduct ? [{ ...directProduct, qty: 1 }] : cart;
-  const checkoutTotal = checkoutItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const checkoutHasUnpriced = checkoutItems.some((item) => !hasPrice(item.price));
+  const checkoutTotal = checkoutItems.reduce((sum, item) => sum + (hasPrice(item.price) ? Number(item.price) * item.qty : 0), 0);
   const closeCheckout = () => { setCheckoutOpen(false); setDirectProduct(null); setCheckoutError(''); };
   const orderProduct = (product) => {
     setDirectProduct(product);
@@ -152,13 +162,13 @@ export default function Catalog() {
       setCheckoutError('Configure o número de WhatsApp no painel administrativo antes de receber pedidos.');
       return;
     }
-    const lines = checkoutItems.map((item) => `- ${item.qty}x ${item.name} — ${money(item.price * item.qty)}`);
+    const lines = checkoutItems.map((item) => `- ${item.qty}x ${item.name} — ${hasPrice(item.price) ? money(Number(item.price) * item.qty) : 'Consulte valores'}`);
     const message = [
       `*Novo pedido - ${brand}*`, '',
       `Cliente: ${customer.name}`,
       customer.phone && `Telefone: ${customer.phone}`,
       customer.note && `Observações: ${customer.note}`,
-      '', '*Itens:*', ...lines, '', `*Total: ${money(checkoutTotal)}*`,
+      '', '*Itens:*', ...lines, '', `*Total: ${checkoutHasUnpriced ? 'Consulte valores' : money(checkoutTotal)}*`,
     ].filter(Boolean).join('\n');
     const opened = window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
     if (opened) {
@@ -201,7 +211,7 @@ export default function Catalog() {
           <div className="catalog-hero-visual" aria-hidden="true">
             <div className="catalog-hero-orbit catalog-hero-orbit-one" />
             <div className="catalog-hero-orbit catalog-hero-orbit-two" />
-            <div className="catalog-hero-display"><span className="catalog-display-label">SOLUÇÕES TREVISAN</span><svg viewBox="0 0 160 160" fill="none"><rect x="32" y="22" width="96" height="48" rx="8" stroke="currentColor" strokeWidth="5"/><path d="M34 61h92a20 20 0 0 1 20 20v39H14V81a20 20 0 0 1 20-20Z" stroke="currentColor" strokeWidth="5"/><rect x="36" y="105" width="88" height="40" rx="6" fill="#fff" stroke="currentColor" strokeWidth="5"/><path d="M54 119h52M54 131h36" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/><circle cx="122" cy="84" r="5" fill="#21c7f2"/></svg><strong>TreviPrinter</strong><small>Tecnologia que acompanha seu negócio</small></div>
+            <div className="catalog-hero-display"><span className="catalog-display-label">SOLUÇÕES TREVISAN</span><svg viewBox="0 0 160 160" fill="none"><rect x="32" y="22" width="96" height="48" rx="8" stroke="currentColor" strokeWidth="5"/><path d="M34 61h92a20 20 0 0 1 20 20v39H14V81a20 20 0 0 1 20-20Z" stroke="currentColor" strokeWidth="5"/><rect x="36" y="105" width="88" height="40" rx="6" fill="#fff" stroke="currentColor" strokeWidth="5"/><path d="M54 119h52M54 131h36" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/><circle cx="122" cy="84" r="5" fill="#21c7f2"/></svg><strong>TSIPrinter</strong><small>Tecnologia que acompanha seu negócio</small></div>
           </div>
         </div>
       </section>
@@ -239,7 +249,7 @@ export default function Catalog() {
           {loadError ? <div className="catalog-empty">Não foi possível carregar o catálogo. Atualize a página para tentar novamente.</div> : products.length ? <div className="catalog-grid">{products.map((product) => <article className="catalog-card" key={product.id}>
             <Link className="catalog-card-media" to={`/equipamentos/${encodeURIComponent(product.id)}`} aria-label={`Ver detalhes de ${product.name}`} data-track={`Produto: ${product.name}`}><img src={imageFor(product)} alt={product.name} loading="lazy" /></Link>
             <div className="catalog-card-body"><span className="catalog-card-brand">{product.brand}</span><Link className="catalog-card-title" to={`/equipamentos/${encodeURIComponent(product.id)}`} data-track={`Produto: ${product.name}`}>{product.name}</Link>
-              <p>{product.description}</p><div className="catalog-card-price"><strong>{money(product.price)}</strong>{product.oldPrice && <del>{money(product.oldPrice)}</del>}</div>
+              <p>{product.description}</p><div className="catalog-card-price"><strong>{priceLabel(product.price)}</strong>{hasPrice(product.price) && hasPrice(product.oldPrice) && <del>{money(Number(product.oldPrice))}</del>}</div>
               <div className="catalog-card-actions"><button className="catalog-button catalog-primary" type="button" data-track={`Adicionar ao carrinho: ${product.name}`} onClick={() => addToCart(product)}>Adicionar ao carrinho</button><button className="catalog-button catalog-whatsapp" type="button" data-track={`WhatsApp: ${product.name}`} onClick={() => orderProduct(product)}>Pedir pelo WhatsApp</button></div>
             </div>
           </article>)}</div> : <div className="catalog-empty">Nenhum produto encontrado.</div>}
@@ -250,11 +260,11 @@ export default function Catalog() {
 
       {cartOpen && <><button type="button" className="catalog-overlay" aria-label="Fechar carrinho" onClick={() => setCartOpen(false)} /><aside className="catalog-drawer" aria-label="Seu carrinho">
         <div className="catalog-drawer-head"><h2>Seu carrinho</h2><button className="catalog-icon-button" type="button" onClick={() => setCartOpen(false)} aria-label="Fechar carrinho">×</button></div>
-        <div className="catalog-cart-items">{cart.length ? cart.map((item) => <div className="catalog-cart-item" key={item.id}><img src={imageFor(item)} alt="" /><div><h3>{item.name}</h3><strong>{money(item.price)}</strong><div className="catalog-quantity"><button type="button" onClick={() => changeQty(item.id, -1)} aria-label={`Diminuir quantidade de ${item.name}`}>−</button><span>{item.qty}</span><button type="button" onClick={() => changeQty(item.id, 1)} aria-label={`Aumentar quantidade de ${item.name}`}>+</button></div><button className="catalog-remove" type="button" onClick={() => setCart((current) => current.filter((product) => product.id !== item.id))}>Remover</button></div></div>) : <p>Seu carrinho está vazio.</p>}</div>
-        <div className="catalog-drawer-foot"><div><span>Total</span><strong>{money(total)}</strong></div><button className="catalog-button catalog-primary" type="button" disabled={!cart.length} onClick={() => { setDirectProduct(null); setCheckoutError(''); setCheckoutOpen(true); }}>Finalizar pelo WhatsApp</button></div>
+        <div className="catalog-cart-items">{cart.length ? cart.map((item) => <div className="catalog-cart-item" key={item.id}><img src={imageFor(item)} alt="" /><div><h3>{item.name}</h3><strong>{priceLabel(item.price)}</strong><div className="catalog-quantity"><button type="button" onClick={() => changeQty(item.id, -1)} aria-label={`Diminuir quantidade de ${item.name}`}>−</button><span>{item.qty}</span><button type="button" onClick={() => changeQty(item.id, 1)} aria-label={`Aumentar quantidade de ${item.name}`}>+</button></div><button className="catalog-remove" type="button" onClick={() => setCart((current) => current.filter((product) => product.id !== item.id))}>Remover</button></div></div>) : <p>Seu carrinho está vazio.</p>}</div>
+        <div className="catalog-drawer-foot"><div><span>Total</span><strong>{cartHasUnpriced ? 'Consulte valores' : money(total)}</strong></div><button className="catalog-button catalog-primary" type="button" disabled={!cart.length} onClick={() => { setDirectProduct(null); setCheckoutError(''); setCheckoutOpen(true); }}>Finalizar pelo WhatsApp</button></div>
       </aside></>}
 
-      {selected && <div className="catalog-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeProduct(); }}><div className="catalog-modal" role="dialog" aria-modal="true" aria-label={`Detalhes de ${selected.name}`}><button className="catalog-icon-button catalog-close" type="button" onClick={closeProduct} aria-label="Fechar detalhes">×</button><div className="catalog-detail"><div className="catalog-detail-media"><img src={imageFor(selected)} alt={selected.name} /></div><div><span className="catalog-card-brand">{selected.brand}</span><h2>{selected.name}</h2><div className="catalog-detail-price">{money(selected.price)} {selected.oldPrice && <del>{money(selected.oldPrice)}</del>}</div><p>{selected.description}</p><ul><li><strong>SKU:</strong> {selected.sku}</li><li><strong>Tipo:</strong> {selected.attributes?.tipo_impressao}</li><li><strong>Formato:</strong> {selected.attributes?.formato}</li><li><strong>Disponível:</strong> {selected.stock} unidades</li></ul><div className="catalog-card-actions"><button className="catalog-button catalog-primary" type="button" onClick={() => addToCart(selected)}>Adicionar ao carrinho</button><button className="catalog-button catalog-whatsapp" type="button" onClick={() => orderProduct(selected)}>Pedir pelo WhatsApp</button></div></div></div></div></div>}
+      {selected && <div className="catalog-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeProduct(); }}><div className="catalog-modal" role="dialog" aria-modal="true" aria-label={`Detalhes de ${selected.name}`}><button className="catalog-icon-button catalog-close" type="button" onClick={closeProduct} aria-label="Fechar detalhes">×</button><div className="catalog-detail"><div className="catalog-detail-media"><img src={imageFor(selected)} alt={selected.name} /></div><div><span className="catalog-card-brand">{selected.brand}</span><h2>{selected.name}</h2><div className="catalog-detail-price">{priceLabel(selected.price)} {hasPrice(selected.price) && hasPrice(selected.oldPrice) && <del>{money(Number(selected.oldPrice))}</del>}</div><p>{selected.description}</p><ul><li><strong>SKU:</strong> {selected.sku}</li><li><strong>Tipo:</strong> {selected.attributes?.tipo_impressao}</li><li><strong>Formato:</strong> {selected.attributes?.formato}</li><li><strong>Disponível:</strong> {selected.stock} unidades</li></ul><div className="catalog-card-actions"><button className="catalog-button catalog-primary" type="button" onClick={() => addToCart(selected)}>Adicionar ao carrinho</button><button className="catalog-button catalog-whatsapp" type="button" onClick={() => orderProduct(selected)}>Pedir pelo WhatsApp</button></div></div></div></div></div>}
 
       {checkoutOpen && <div className="catalog-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeCheckout(); }}><div className="catalog-modal catalog-checkout" role="dialog" aria-modal="true" aria-label="Confirmar pedido"><button className="catalog-icon-button catalog-close" type="button" onClick={closeCheckout} aria-label="Fechar confirmação">×</button><h2>{directProduct ? 'Pedir equipamento' : 'Confirmar pedido'}</h2><p>{directProduct ? `${directProduct.name} — ${money(directProduct.price)}. ` : ''}Ao finalizar, abriremos o WhatsApp com o resumo do pedido para confirmação.</p><form onSubmit={checkout}><label>Nome<input className="catalog-control" required value={customer.name} onChange={(event) => setCustomer({ ...customer, name: event.target.value })} /></label><label>Telefone<input className="catalog-control" type="tel" placeholder="(11) 99999-9999" value={customer.phone} onChange={(event) => setCustomer({ ...customer, phone: event.target.value })} /></label><label>Observações<textarea className="catalog-control" rows="3" value={customer.note} onChange={(event) => setCustomer({ ...customer, note: event.target.value })} /></label>{checkoutError && <p className="catalog-error" role="alert">{checkoutError}</p>}<button className="catalog-button catalog-primary" type="submit">Enviar pelo WhatsApp</button></form></div></div>}
     </div>

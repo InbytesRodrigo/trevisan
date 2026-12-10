@@ -64,6 +64,16 @@ const defaultSettings = {
   toolbarColor: '',
   headerColor: '',
   footerColor: '',
+  colorPrimary: '#18118d',
+  colorAccent: '#7100bb',
+  colorBlue: '#0759f7',
+  colorCyan: '#00c5ff',
+  colorMagenta: '#d000bb',
+  colorText: '#1a1a2e',
+  colorMuted: '#5b6478',
+  colorBg: '#ffffff',
+  colorSoft: '#f1f5fe',
+  colorLine: '#e5e9ed',
   instagramHandle: '',
   favicon: '/favicon.png',
   siteUrl: '',
@@ -79,6 +89,52 @@ const defaultSettings = {
   email: '',
   address: 'Rua Thales dos Santos Freire, 472 – São Bernardo do Campo, São Paulo - SP, 09751-020',
   footerText: 'GrupoTrevisan. Todos os Direitos Reservados.',
+  textToolbarContact: 'Fale conosco',
+  textMenuSolutions: 'Soluções',
+  textMenuEquipment: 'Equipamentos',
+  textMenuSegments: 'Para sua empresa',
+  textMenuInstitutional: 'Institucional',
+  textMenuContact: 'Contato',
+  textMenuClient: 'Já sou cliente',
+  textAbout: 'Quem somos',
+  textCareers: 'Trabalhe conosco',
+  textEsg: 'ESG',
+  textReviews: 'Avaliações',
+  textSegmentsLead: 'Solucoes completas para sua empresa, seja qual for a area de atuacao',
+  textSegmentsTitle: 'Segmentos',
+  textReadMore: 'Saiba mais',
+  textSolutionMore: 'Saiba mais',
+  textProductsTitle: 'Equipamentos em destaque',
+  textProductsLead: 'Equipamentos prontos para a operacao da sua empresa, com suporte e gestao incluidos.',
+  textProductMore: 'Ver equipamento',
+  textProductsCta: 'Ver catálogo completo',
+  textPriceFallback: 'Consulte valores',
+  textContactTitle: 'Conheca nossas solucoes e fale com nossos especialistas',
+  textContactLead: 'Queremos te ajudar a solucionar os desafios na gestao de equipamentos de TI e tornar o seu dia a dia ainda mais simples. Vamos conversar?',
+  textFormName: 'Seu nome',
+  textFormLastName: 'Sobrenome',
+  textFormCompany: 'Empresa',
+  textFormCnpj: 'CNPJ',
+  textFormPhone: 'Telefone',
+  textFormEmail: 'E-mail corporativo',
+  textFormPillar: 'Sobre qual pilar deseja falar?',
+  textFormPillarPlaceholder: 'Selecione',
+  textFormPillars: 'Impressoras e Multifuncionais\nNotebooks e Desktops\nSmartphones e Tablets\nImpressoras Termicas e Coletores\nVideoconferencia',
+  textFormMessage: 'Como podemos ajudar',
+  textFormConsent: 'Concordo em receber conteudo educacional e promocional relacionado aos produtos e servicos.',
+  textFormSubmit: 'Enviar',
+  textFormSuccess: 'Recebemos seu contato. Um especialista vai retornar em breve.',
+  textFooterInstitutional: 'Institucional',
+  textFooterSolutions: 'Solucoes',
+  textFooterService: 'Atendimento',
+  textPrivacy: 'Politica de privacidade',
+  textQuote: 'Solicite um orcamento',
+  textSellerArea: 'Area do vendedor',
+  textAdminLink: 'Admin',
+  textReviewsEyebrow: 'EXPERIÊNCIAS REAIS',
+  textReviewsTitle: 'O que as empresas dizem sobre nós',
+  textReviewsLead: 'Avaliações publicadas após análise da nossa equipe.',
+  textReviewsButton: 'Deixe sua avaliação',
   chatEnabled: true,
   chatAutoOpen: true,
   chatOpenDelay: 10,
@@ -141,7 +197,7 @@ const defaultSolutions = [
   {
     id: 's1',
     title: 'Impressoras e Multifuncionais',
-    subtitle: 'TreviPrinter',
+    subtitle: 'TSIPrinter',
     description:
       'Agilidade e controle para imprimir, digitalizar e gerenciar documentos, com toda seguranca e protecao de dados.',
     color: '#0065ff',
@@ -149,7 +205,7 @@ const defaultSolutions = [
   {
     id: 's2',
     title: 'Smartphones e Tablets',
-    subtitle: 'TreviMobile',
+    subtitle: 'TSIMobile',
     description:
       'Conecte sua equipe com a locacao de smartphones e tablets configurados para o seu negocio.',
     color: '#00c5ff',
@@ -157,7 +213,7 @@ const defaultSolutions = [
   {
     id: 's3',
     title: 'Notebooks e Desktops',
-    subtitle: 'TreviPC',
+    subtitle: 'TSIPC',
     description:
       'Solucao de locacao de notebooks e computadores, com todo suporte para otimizar os processos.',
     color: '#7100bb',
@@ -165,7 +221,7 @@ const defaultSolutions = [
   {
     id: 's4',
     title: 'Impressoras Termicas e Coletores',
-    subtitle: 'TreviAutomation',
+    subtitle: 'TSIAutomation',
     description:
       'Equipamentos robustos para facilitar o acesso as informacoes em qualquer ambiente.',
     color: '#d000bb',
@@ -316,8 +372,15 @@ app.get('/sitemap.xml', (_req, res) => {
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>`);
 });
 
+const renameSolutions = (solutions) => (Array.isArray(solutions) ? solutions : []).map((solution) => ({
+  ...solution,
+  subtitle: String(solution.subtitle || '').replace(/^Trevi/, 'TSI'),
+}));
+
 app.get('/api/settings', (_req, res) => {
-  res.json({ ...defaultSettings, ...readDB('settings', defaultSettings) });
+  const settings = { ...defaultSettings, ...readDB('settings', defaultSettings) };
+  if (!settings.textPriceFallback || settings.textPriceFallback === 'Sob consulta') settings.textPriceFallback = 'Consulte valores';
+  res.json(settings);
 });
 
 app.put('/api/settings', auth, adminOnly, (req, res) => {
@@ -382,7 +445,7 @@ app.post('/api/products/:id/delete', auth, adminOnly, (req, res) => {
 });
 
 app.get('/api/solutions', (_req, res) => {
-  res.json(readDB('solutions', defaultSolutions));
+  res.json(renameSolutions(readDB('solutions', defaultSolutions)));
 });
 
 app.put('/api/solutions', auth, adminOnly, (req, res) => {

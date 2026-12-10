@@ -48,7 +48,7 @@ export default function CatalogAdmin() {
   };
   const save = async (event) => {
     event.preventDefault();
-    const body = { ...form, price: Number(form.price), oldPrice: form.oldPrice === '' ? null : Number(form.oldPrice), stock: Number(form.stock) };
+    const body = { ...form, price: form.price === '' || form.price === null ? null : Number(form.price), oldPrice: form.oldPrice === '' ? null : Number(form.oldPrice), stock: Number(form.stock) };
     try {
       await api(editing === null ? '/api/catalog-products' : `/api/catalog-products/${editing}`, { method: editing === null ? 'POST' : 'PUT', body: JSON.stringify(body) });
       await reload();
@@ -81,7 +81,7 @@ export default function CatalogAdmin() {
         <div className="field"><label>Descrição para o Google</label><input placeholder="Opcional: usa a descrição do produto" value={form.seoDescription || ''} onChange={(event) => setField('seoDescription', event.target.value)} /></div>
       </div>
       <div className="row" style={{ marginTop: 12 }}>
-        <div className="field"><label>Preço (R$)</label><input type="number" min="0" step="0.01" required value={form.price} onChange={(event) => setField('price', event.target.value)} /></div>
+        <div className="field"><label>Preço (R$)</label><input type="number" min="0" step="0.01" placeholder="Em branco: Consulte valores" value={form.price ?? ''} onChange={(event) => setField('price', event.target.value)} /></div>
         <div className="field"><label>Preço anterior (R$)</label><input type="number" min="0" step="0.01" value={form.oldPrice ?? ''} onChange={(event) => setField('oldPrice', event.target.value)} /></div>
         <div className="field"><label>Estoque</label><input type="number" min="0" required value={form.stock} onChange={(event) => setField('stock', event.target.value)} /></div>
         <div className="field"><label>SKU</label><input value={form.sku} onChange={(event) => setField('sku', event.target.value)} /></div>
@@ -97,6 +97,6 @@ export default function CatalogAdmin() {
       <label className="check"><input type="checkbox" checked={form.active !== false} onChange={(event) => setField('active', event.target.checked)} />Produto ativo</label>
       <div className="row" style={{ marginTop: 14 }}><button className="btn" type="submit">Salvar equipamento</button>{editing !== null && <button className="btn ghost" type="button" onClick={reset}>Cancelar edição</button>}</div>
     </form>
-    <div className="panel"><h3 style={{ marginBottom: 14 }}>Equipamentos do catálogo</h3><div style={{ overflowX: 'auto' }}><table className="table"><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Estado</th><th>Ações</th></tr></thead><tbody>{items.map((item) => <tr key={item.id}><td>{item.name}</td><td>{categories.find(([slug]) => slug === item.category)?.[1] || item.category}</td><td>{Number(item.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>{item.active === false ? 'Inativo' : 'Ativo'}</td><td><button className="btn ghost" type="button" onClick={() => edit(item)}>Editar</button> <button className="btn ghost" type="button" onClick={() => remove(item)}>Excluir</button></td></tr>)}</tbody></table></div></div>
+    <div className="panel"><h3 style={{ marginBottom: 14 }}>Equipamentos do catálogo</h3><div style={{ overflowX: 'auto' }}><table className="table"><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Estado</th><th>Ações</th></tr></thead><tbody>{items.map((item) => <tr key={item.id}><td>{item.name}</td><td>{categories.find(([slug]) => slug === item.category)?.[1] || item.category}</td><td>{item.price === null || item.price === '' || !Number.isFinite(Number(item.price)) ? 'Consulte valores' : Number(item.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>{item.active === false ? 'Inativo' : 'Ativo'}</td><td><button className="btn ghost" type="button" onClick={() => edit(item)}>Editar</button> <button className="btn ghost" type="button" onClick={() => remove(item)}>Excluir</button></td></tr>)}</tbody></table></div></div>
   </>;
 }
