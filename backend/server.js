@@ -550,6 +550,14 @@ app.get('/api/leads', auth, (_req, res) => {
   res.json(readDB('leads', []));
 });
 
+app.delete('/api/leads/:id', auth, (req, res) => {
+  const leads = readDB('leads', []);
+  const next = leads.filter((lead) => lead.id !== req.params.id);
+  if (next.length === leads.length) return res.status(404).json({ error: 'Lead nao encontrado' });
+  writeDB('leads', next);
+  res.json({ ok: true });
+});
+
 app.post('/api/analytics/events', (req, res) => {
   const event = analytics.cleanEvent(req.body);
   if (!event) return res.status(400).json({ error: 'Evento invalido' });
@@ -736,6 +744,16 @@ app.post('/api/chats/:id/close', auth, (req, res) => {
   io.to('sellers').emit('chat:updated', chats[idx]);
   io.to(`chat:${chats[idx].id}`).emit('chat:updated', chats[idx]);
   res.json(chats[idx]);
+});
+
+app.delete('/api/chats/:id', auth, (req, res) => {
+  const chats = readDB('chats', []);
+  const next = chats.filter((chat) => chat.id !== req.params.id);
+  if (next.length === chats.length) return res.status(404).json({ error: 'Chat nao encontrado' });
+  writeDB('chats', next);
+  writeDB('messages', readDB('messages', []).filter((message) => message.chatId !== req.params.id));
+  io.to('sellers').emit('chat:deleted', { id: req.params.id });
+  res.json({ ok: true });
 });
 
 function chatStatus(chat) {

@@ -118,6 +118,27 @@ export default function Seller({ embedded = false, sharedFeed = null }) {
     } catch (cause) { setError(cause.message); return null; }
   };
 
+  const removeChat = async () => {
+    if (!active) return;
+    if (!window.confirm('Excluir esta conversa e as mensagens? Não é possível desfazer.')) return;
+    try {
+      await feed.deleteChat(active.id);
+      selectionRef.current += 1;
+      activeRef.current = null;
+      setActive(null);
+      setMessages([]);
+      setError('');
+    } catch (cause) { setError(cause.message); }
+  };
+
+  const removeFormLead = async (lead) => {
+    if (!window.confirm('Excluir esta solicitação do formulário? Não é possível desfazer.')) return;
+    try {
+      await feed.deleteLead(lead.id);
+      setError('');
+    } catch (cause) { setError(cause.message); }
+  };
+
   const closeChat = async () => {
     if (!active) return;
     try {
@@ -189,14 +210,14 @@ export default function Seller({ embedded = false, sharedFeed = null }) {
       <div className="lead-list-scroll">
       {filter === 'visitors' && <p className="lead-visitor-hint">Pessoas navegando sem iniciar conversa. Você pode enviar uma mensagem; quando responderem, aparecerão em Atendimentos.</p>}
       {feed.formsError && (filter === 'all' || filter === 'forms') && <p className="lead-error" role="alert">Não foi possível carregar os contatos do formulário. <button type="button" onClick={feed.refreshForms}>Tentar novamente</button></p>}
-      {visibleForms.length > 0 && <div className="lead-form-group"><strong>Solicitações recebidas</strong>{visibleForms.map((lead) => <details className="lead-form-card" key={lead.id}><summary><span className="lead-form-name">{[lead.firstName, lead.lastName].filter(Boolean).join(' ') || 'Contato pelo formulário'}</span><span className="lead-tag">NOVO LEAD</span><small>{time(lead.createdAt)}</small></summary><div className="lead-form-info">{lead.company && <p><b>Empresa:</b> {lead.company}</p>}{lead.phone && <p><b>Telefone:</b> {lead.phone}</p>}{lead.email && <p><b>E-mail:</b> {lead.email}</p>}{lead.pillar && <p><b>Interesse:</b> {lead.pillar}</p>}{lead.message && <p><b>Mensagem:</b> {lead.message}</p>}<div className="lead-form-actions">{lead.phone && <a href={whatsappFor(lead.phone)} target="_blank" rel="noopener noreferrer">Responder no WhatsApp ↗</a>}{lead.email && <a href={`mailto:${lead.email}`}>Responder por e-mail ↗</a>}</div></div></details>)}</div>}
+      {visibleForms.length > 0 && <div className="lead-form-group"><strong>Solicitações recebidas</strong>{visibleForms.map((lead) => <details className="lead-form-card" key={lead.id}><summary><span className="lead-form-name">{[lead.firstName, lead.lastName].filter(Boolean).join(' ') || 'Contato pelo formulário'}</span><span className="lead-tag">NOVO LEAD</span><small>{time(lead.createdAt)}</small></summary><div className="lead-form-info">{lead.company && <p><b>Empresa:</b> {lead.company}</p>}{lead.phone && <p><b>Telefone:</b> {lead.phone}</p>}{lead.email && <p><b>E-mail:</b> {lead.email}</p>}{lead.pillar && <p><b>Interesse:</b> {lead.pillar}</p>}{lead.message && <p><b>Mensagem:</b> {lead.message}</p>}<div className="lead-form-actions">{lead.phone && <a href={whatsappFor(lead.phone)} target="_blank" rel="noopener noreferrer">Responder no WhatsApp ↗</a>}{lead.email && <a href={`mailto:${lead.email}`}>Responder por e-mail ↗</a>}<button className="lead-delete" type="button" onClick={() => removeFormLead(lead)}>Excluir lead</button></div></div></details>)}</div>}
       {list.map((chat) => <button type="button" key={chat.id} className={'conv lead-conv ' + statusOf(chat) + (active?.id === chat.id ? ' active' : '')} onClick={() => openChat(chat)}>
         <span className="cw-av">{(chat.visitorName || 'V').slice(0, 1).toUpperCase()}</span>
         <span className="conv-meta"><span className="lead-conv-line"><b>{chat.visitorName || 'Visitante'}</b>{chat.unreadSeller > 0 && <span className="badge">{chat.unreadSeller}</span>}</span><span className={'lead-tag' + (!isLead(chat) ? ' visitor-tag' : '')}>{isLead(chat) ? 'NOVO LEAD' : 'VISITANTE'}</span><span className="lead-status">{isOnline(chat) ? '● No site agora' : statusNames[statusOf(chat)]}</span><p>{chat.lastMessage || (isOnline(chat) ? 'Navegando no site · Envie uma mensagem' : 'Visitou o site')}</p><small>{time(isLead(chat) ? chat.lastMessageAt : chat.lastSeenAt || chat.createdAt)}</small></span>
       </button>)}{!list.length && !visibleForms.length && <p className="lead-empty">{filter === 'visitors' ? 'Ninguém navegando no momento.' : 'Nenhum atendimento neste filtro.'}</p>}</div>
     </div>
     <div className="thread lead-thread">{active ? <>
-      <div className="thread-head"><button className="seller-back" type="button" onClick={() => { selectionRef.current += 1; setActive(null); }} aria-label="Voltar às conversas">←</button><div className="lead-thread-title"><span className={'lead-tag' + (!isLead(active) ? ' visitor-tag' : '')}>{isLead(active) ? 'NOVO LEAD' : 'VISITANTE'}</span><strong>{active.visitorName || 'Visitante'}</strong><small>Entrou em {time(active.createdAt)} · {isOnline(active) ? 'No site agora' : 'Fora do site'}</small></div><div className="lead-thread-actions">{!active.assignedTo && <button className="btn" type="button" onClick={assign}>Atender</button>}{active.status !== 'closed' && <button className="btn ghost" type="button" onClick={closeChat}>Encerrar</button>}</div></div>
+      <div className="thread-head"><button className="seller-back" type="button" onClick={() => { selectionRef.current += 1; setActive(null); }} aria-label="Voltar às conversas">←</button><div className="lead-thread-title"><span className={'lead-tag' + (!isLead(active) ? ' visitor-tag' : '')}>{isLead(active) ? 'NOVO LEAD' : 'VISITANTE'}</span><strong>{active.visitorName || 'Visitante'}</strong><small>Entrou em {time(active.createdAt)} · {isOnline(active) ? 'No site agora' : 'Fora do site'}</small></div><div className="lead-thread-actions">{!active.assignedTo && <button className="btn" type="button" onClick={assign}>Atender</button>}{active.status !== 'closed' && <button className="btn ghost" type="button" onClick={closeChat}>Encerrar</button>}<button className="lead-delete" type="button" onClick={removeChat}>Excluir</button></div></div>
       <div className="lead-mobile-details"><strong>{isLead(active) ? 'Dados do lead' : 'Visitante do site'}</strong><span>{active.visitorPhone || 'Telefone não informado'}</span><span>{active.visitorEmail || 'E-mail não informado'}</span><span>{active.visitorPage || '/'}</span><span>Última visita: {time(active.lastSeenAt)}</span></div>
       <div className="thread-body" ref={box}>{messages.map((message) => <div key={message.id} className={'bubble ' + (message.from === 'seller' ? 'mine' : 'theirs')}>{message.text && <span>{message.text}</span>}{message.audioUrl && <audio controls preload="none" src={message.audioUrl} aria-label="Mensagem de áudio" />}<time>{message.senderName} · {time(message.createdAt)}</time></div>)}</div>
       {(error || feed.error) && <p className="lead-error" role="alert">{error || feed.error}</p>}

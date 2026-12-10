@@ -211,6 +211,10 @@ export default async function handler(request) {
       const item = { id: randomUUID(), ...body, createdAt: Date.now() };
       await putDocument('leads', item.id, item); return json(item);
     }
+    if (method === 'DELETE' && parts[0] === 'leads' && parts[1]) {
+      const { error } = await permission(request); if (error) return error;
+      return json({ ok: await deleteDocument('leads', safeId(parts[1])) });
+    }
 
     if (method === 'GET' && path === '/reviews') {
       const items = await listDocuments('reviews');
@@ -271,6 +275,12 @@ export default async function handler(request) {
       const user = await currentUser(request);
       const visitorKey = request.headers.get('x-visitor-key') || url.searchParams.get('key');
       if (!user && visitorKey !== chat.visitorKey) return fail('Acesso negado', 403);
+      if (method === 'DELETE' && parts.length === 2) {
+        if (!user) return fail('Acesso negado', 403);
+        for (const message of await listChatMessages(chat.id)) await deleteDocument('messages', message.id);
+        await deleteDocument('chats', chat.id);
+        return json({ ok: true });
+      }
       if (method === 'GET' && parts.length === 2) return json(exposeChat(chat));
       if (method === 'POST' && parts[2] === 'presence' && !user) {
         const body = await getBody(request);

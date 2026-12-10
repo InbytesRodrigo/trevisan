@@ -97,6 +97,16 @@ export function useLeadFeed(enabled = true) {
     } catch (cause) { setFormsError(cause.message); }
   }, [enabled, playSound]);
 
+  const deleteChat = useCallback(async (id) => {
+    await api('/api/chats/' + id, { method: 'DELETE' });
+    setChats((current) => current.filter((chat) => chat.id !== id));
+  }, []);
+
+  const deleteLead = useCallback(async (id) => {
+    await api('/api/leads/' + id, { method: 'DELETE' });
+    setFormLeads((current) => current.filter((lead) => lead.id !== id));
+  }, []);
+
   useEffect(() => {
     if (!enabled) return undefined;
     refresh();
@@ -119,5 +129,5 @@ export function useLeadFeed(enabled = true) {
 
   useEffect(() => () => { audioRef.current?.close().catch(() => {}); }, []);
 
-  return { chats, formLeads, formsError, error, notice, soundReady, enableSound, disableSound, refresh, refreshForms };
+  return { chats, formLeads, formsError, error, notice, soundReady, enableSound, disableSound, refresh, refreshForms, deleteChat, deleteLead };
 }
