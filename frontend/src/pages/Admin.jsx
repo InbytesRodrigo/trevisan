@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useApp } from '../App.jsx';
 import { api } from '../api.js';
 import CatalogAdmin from './CatalogAdmin.jsx';
+import SolutionsAdmin from './SolutionsAdmin.jsx';
 import AnalyticsPanel from './AnalyticsPanel.jsx';
 import Seller from './Seller.jsx';
 import ReviewsAdmin from './ReviewsAdmin.jsx';
@@ -45,13 +46,135 @@ function ThemeColorField({ label, value, fallback, onChange }) {
   );
 }
 
+const TEXT_GROUPS = [
+  {
+    title: 'Barra superior, menus e links',
+    fields: [
+      ['textToolbarContact', 'Barra superior: link de contato'],
+      ['textMenuSolutions', 'Menu: Soluções'],
+      ['textMenuEquipment', 'Menu: Equipamentos'],
+      ['textMenuSegments', 'Menu: Para sua empresa'],
+      ['textMenuInstitutional', 'Menu: Institucional'],
+      ['textMenuContact', 'Menu: Contato'],
+      ['textMenuClient', 'Botão: Já sou cliente'],
+      ['textAbout', 'Link: Quem somos'],
+      ['textCareers', 'Link: Trabalhe conosco'],
+      ['textEsg', 'Link: ESG'],
+      ['textReviews', 'Link: Avaliações'],
+      ['textPrivacy', 'Link: Política de privacidade'],
+      ['textQuote', 'Link: Solicite um orçamento'],
+      ['textSellerArea', 'Link: Área do vendedor'],
+      ['textAdminLink', 'Link: Admin'],
+    ],
+  },
+  {
+    title: 'Banner principal',
+    fields: [
+      ['heroTitle', 'Título do banner', 'long'],
+      ['heroSubtitle', 'Subtítulo do banner', 'long'],
+      ['heroCta', 'Texto do botão do banner'],
+    ],
+  },
+  {
+    title: 'Segmentos',
+    fields: [
+      ['textSegmentsTitle', 'Título da seção'],
+      ['textSegmentsLead', 'Frase de apoio da seção', 'long'],
+      ['textReadMore', 'Texto do link "Saiba mais" dos segmentos'],
+      ['textSolutionMore', 'Texto do link "Saiba mais" das soluções'],
+    ],
+  },
+  {
+    title: 'Equipamentos em destaque',
+    fields: [
+      ['textProductsTitle', 'Título da seção'],
+      ['textProductsLead', 'Frase de apoio da seção', 'long'],
+      ['textProductMore', 'Texto do link do produto'],
+      ['textProductsCta', 'Texto do botão do catálogo'],
+      ['textPriceFallback', 'Texto quando o produto não tem preço'],
+    ],
+  },
+  {
+    title: 'Seção de contato',
+    fields: [
+      ['textContactTitle', 'Título da seção', 'long'],
+      ['textContactLead', 'Frase de apoio da seção', 'long'],
+    ],
+  },
+  {
+    title: 'Formulário de contato',
+    fields: [
+      ['textFormName', 'Campo: nome'],
+      ['textFormLastName', 'Campo: sobrenome'],
+      ['textFormCompany', 'Campo: empresa'],
+      ['textFormCnpj', 'Campo: CNPJ'],
+      ['textFormPhone', 'Campo: telefone'],
+      ['textFormEmail', 'Campo: e-mail'],
+      ['textFormPillar', 'Campo: pilar de interesse'],
+      ['textFormPillarPlaceholder', 'Opção vazia do pilar'],
+      ['textFormPillars', 'Opções do pilar (uma por linha)', 'long'],
+      ['textFormMessage', 'Campo: mensagem'],
+      ['textFormConsent', 'Texto do aceite de contato', 'long'],
+      ['textFormSubmit', 'Texto do botão enviar'],
+      ['textFormSuccess', 'Mensagem após enviar', 'long'],
+    ],
+  },
+  {
+    title: 'Rodapé',
+    fields: [
+      ['textFooterInstitutional', 'Título da coluna institucional'],
+      ['textFooterSolutions', 'Título da coluna de soluções'],
+      ['textFooterService', 'Título da coluna de atendimento'],
+      ['footerText', 'Texto de direitos autorais', 'long'],
+      ['tagline', 'Frase abaixo do logo no rodapé', 'long'],
+    ],
+  },
+  {
+    title: 'Avaliações de clientes',
+    fields: [
+      ['textReviewsEyebrow', 'Texto pequeno acima do título'],
+      ['textReviewsTitle', 'Título da seção'],
+      ['textReviewsLead', 'Frase de apoio da seção', 'long'],
+      ['textReviewsButton', 'Texto do botão de avaliação'],
+    ],
+  },
+];
+
+const COLOR_FIELDS = [
+  ['toolbarColor', 'Barra superior de contato', '#ffffff'],
+  ['headerColor', 'Cabeçalho e menu', '#18118d'],
+  ['footerColor', 'Barra do rodapé', '#0b0a4a'],
+  ['colorPrimary', 'Cor principal (marca e títulos)', '#18118d'],
+  ['colorAccent', 'Cor de destaque (ícones e detalhes)', '#7100bb'],
+  ['colorBlue', 'Azul de links e botões', '#0759f7'],
+  ['colorCyan', 'Ciano de detalhes', '#00c5ff'],
+  ['colorMagenta', 'Magenta de detalhes', '#d000bb'],
+  ['colorText', 'Cor do texto', '#1a1a2e'],
+  ['colorMuted', 'Texto secundário', '#5b6478'],
+  ['colorBg', 'Fundo da página', '#ffffff'],
+  ['colorSoft', 'Fundo de seções claras', '#f1f5fe'],
+  ['colorLine', 'Linhas e bordas', '#e5e9ed'],
+];
+
+function SiteTextField({ fieldKey, label, type, form, setForm }) {
+  const long = type === 'long';
+  return (
+    <div className={`field ${long ? 'full' : ''}`}>
+      <label htmlFor={`site-text-${fieldKey}`}>{label}</label>
+      {long
+        ? <textarea id={`site-text-${fieldKey}`} rows={fieldKey === 'textFormPillars' ? 5 : 3} value={form[fieldKey] ?? ''} onChange={(e) => setForm({ ...form, [fieldKey]: e.target.value })} />
+        : <input id={`site-text-${fieldKey}`} value={form[fieldKey] ?? ''} onChange={(e) => setForm({ ...form, [fieldKey]: e.target.value })} />}
+    </div>
+  );
+}
+
 export default function Admin() {
   const { settings, logout, refresh, user } = useApp();
   const leadFeed = useLeadFeed();
   const nav = useNavigate();
   const [tab, setTab] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get('tab');
-    return ['marca', 'seo', 'chat', 'leads', 'analytics', 'avaliacoes', 'midia', 'produtos', 'equipe', 'acesso'].includes(requested) ? requested : 'marca';
+    return ['marca', 'textos', 'solucoes', 'cores', 'seo', 'chat', 'leads', 'analytics', 'avaliacoes', 'midia', 'produtos', 'equipe', 'acesso'].includes(requested) ? requested : 'marca';
   });
   const [form, setForm] = useState(settings || {});
   const [files, setFiles] = useState([]);
@@ -111,6 +234,9 @@ export default function Admin() {
         <button type="button" className={`tab-button ${tab === 'avaliacoes' ? 'active' : ''}`} onClick={() => setTab('avaliacoes')}>Aprovações de avaliações</button>
         <button type="button" className={`tab-button ${tab === 'chat' ? 'active' : ''}`} onClick={() => setTab('chat')}>Fluxo do chat</button>
         <button type="button" className={`tab-button ${tab === 'marca' ? 'active' : ''}`} onClick={() => setTab('marca')}>Marca e logo</button>
+        <button type="button" className={`tab-button ${tab === 'textos' ? 'active' : ''}`} onClick={() => setTab('textos')}>Textos do site</button>
+        <button type="button" className={`tab-button ${tab === 'solucoes' ? 'active' : ''}`} onClick={() => setTab('solucoes')}>Soluções</button>
+        <button type="button" className={`tab-button ${tab === 'cores' ? 'active' : ''}`} onClick={() => setTab('cores')}>Cores do site</button>
         <button type="button" className={`tab-button ${tab === 'seo' ? 'active' : ''}`} onClick={() => setTab('seo')}>SEO e Google</button>
         <button type="button" className={`tab-button ${tab === 'midia' ? 'active' : ''}`} onClick={() => setTab('midia')}>Uploads</button>
         <button type="button" className={`tab-button ${tab === 'produtos' ? 'active' : ''}`} onClick={() => setTab('produtos')}>Produtos e equipamentos</button>
@@ -124,7 +250,7 @@ export default function Admin() {
       <div className="main">
         {leadFeed.notice && tab !== 'leads' && <button className="popup lead-popup lead-popup-action" type="button" onClick={() => setTab('leads')}><strong>{leadFeed.notice}</strong><span>Abrir atendimento →</span></button>}
         {leadFeed.error && tab !== 'leads' && <div className="lead-error" role="alert">Não foi possível atualizar os leads. <button type="button" onClick={leadFeed.refresh}>Tentar novamente</button></div>}
-        <h1>{({ marca: 'Painel da marca', seo: 'SEO e Google', chat: 'Fluxo do chat', leads: 'Leads e conversas', analytics: 'Acessos e cliques', avaliacoes: 'Aprovações de avaliações', midia: 'Biblioteca de arquivos', produtos: 'Produtos e equipamentos', equipe: 'Equipe', acesso: 'Acesso admin' })[tab]}</h1>
+        <h1>{({ marca: 'Painel da marca', textos: 'Textos do site', solucoes: 'Soluções', cores: 'Cores do site', seo: 'SEO e Google', chat: 'Fluxo do chat', leads: 'Leads e conversas', analytics: 'Acessos e cliques', avaliacoes: 'Aprovações de avaliações', midia: 'Biblioteca de arquivos', produtos: 'Produtos e equipamentos', equipe: 'Equipe', acesso: 'Acesso admin' })[tab]}</h1>
         {msg && <div className="ok" style={{ marginBottom: 12 }}>{msg}</div>}
 
         {tab === 'acesso' && (
@@ -144,10 +270,7 @@ export default function Admin() {
               <div className="field"><label>Nome da marca</label><input value={form.brandName || ''} onChange={(e) => setForm({ ...form, brandName: e.target.value })} /></div>
               <div className="field"><label>Tagline</label><input value={form.tagline || ''} onChange={(e) => setForm({ ...form, tagline: e.target.value })} /></div>
             </div>
-            <div className="field" style={{ marginTop: 12 }}><label>Titulo do hero</label><input value={form.heroTitle || ''} onChange={(e) => setForm({ ...form, heroTitle: e.target.value })} /></div>
-            <div className="field" style={{ marginTop: 12 }}><label>Subtitulo</label><textarea value={form.heroSubtitle || ''} onChange={(e) => setForm({ ...form, heroSubtitle: e.target.value })} /></div>
             <div className="row" style={{ marginTop: 12 }}>
-              <div className="field"><label>CTA</label><input value={form.heroCta || ''} onChange={(e) => setForm({ ...form, heroCta: e.target.value })} /></div>
               <div className="field"><label>Telefone</label><input value={form.phone || ''} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
               <div className="field"><label>WhatsApp dos pedidos (com DDD)</label><input value={form.whatsapp || ''} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} /><small>Produtos individuais e carrinhos serão enviados para este número.</small></div>
             </div>
@@ -160,15 +283,7 @@ export default function Admin() {
               <input id="instagram-handle" placeholder="@grupotrevisan" pattern="@?[A-Za-z0-9._]{1,30}" title="Digite apenas o @ do perfil, por exemplo @grupotrevisan" value={form.instagramHandle || ''} onChange={(e) => setForm({ ...form, instagramHandle: e.target.value })} />
               <small>O ícone aparece na barra superior após salvar. Deixe vazio para ocultar.</small>
             </div>
-            <div className="theme-colors">
-              <h4>Cores das barras</h4>
-              <p className="admin-help">Escolha uma cor para cada área. O texto se ajusta para continuar legível. Clique em Salvar marca para publicar.</p>
-              <div className="theme-color-grid">
-                <ThemeColorField label="Barra superior de contato" value={form.toolbarColor} fallback="#ffffff" onChange={(color) => setForm((current) => ({ ...current, toolbarColor: color }))} />
-                <ThemeColorField label="Cabeçalho e menu" value={form.headerColor} fallback="#18118d" onChange={(color) => setForm((current) => ({ ...current, headerColor: color }))} />
-                <ThemeColorField label="Barra do rodapé" value={form.footerColor} fallback="#0b0a4a" onChange={(color) => setForm((current) => ({ ...current, footerColor: color }))} />
-              </div>
-            </div>
+            <p className="admin-help">Para trocar os textos e as cores do site, use as abas <strong>Textos do site</strong> e <strong>Cores do site</strong>.</p>
             <div style={{ marginTop: 18 }}>
               <label>Logomarca do cabeçalho</label>
               <Uploader type="logo" label="Enviar logomarca" accept="image/*" onDone={(f) => setForm({ ...form, logo: f.url })} />
@@ -197,6 +312,40 @@ export default function Admin() {
               {form.heroImage && <img src={form.heroImage} alt="hero" style={{ maxHeight: 140, marginTop: 10, borderRadius: 12 }} />}
             </div>
             <button className="btn" style={{ marginTop: 18 }} type="submit">Salvar marca</button>
+          </form>
+        )}
+
+        {tab === 'textos' && (
+          <form className="panel" onSubmit={saveBrand}>
+            <h3 style={{ marginBottom: 8 }}>Textos do site</h3>
+            <p className="admin-help">Edite os textos que aparecem nas páginas públicas. Campos vazios voltam ao texto padrão. Os títulos e descrições de SEO continuam na aba SEO e Google.</p>
+            {TEXT_GROUPS.map((group) => (
+              <div key={group.title} style={{ marginTop: 26 }}>
+                <h4 style={{ marginBottom: 10, color: 'var(--navy, #18118d)' }}>{group.title}</h4>
+                <div className="row">
+                  {group.fields.map(([fieldKey, label, type]) => (
+                    <SiteTextField key={fieldKey} fieldKey={fieldKey} label={label} type={type} form={form} setForm={setForm} />
+                  ))}
+                </div>
+              </div>
+            ))}
+            <button className="btn" style={{ marginTop: 22 }} type="submit">Salvar textos</button>
+          </form>
+        )}
+
+        {tab === 'cores' && (
+          <form className="panel" onSubmit={saveBrand}>
+            <h3 style={{ marginBottom: 8 }}>Cores do site</h3>
+            <p className="admin-help">As cores valem para o site inteiro, o catálogo e as seções fixas. O texto das barras se ajusta automaticamente para continuar legível. Clique em Salvar cores para publicar.</p>
+            <div className="theme-colors">
+              <h4>Barras e paleta</h4>
+              <div className="theme-color-grid">
+                {COLOR_FIELDS.map(([fieldKey, label, fallback]) => (
+                  <ThemeColorField key={fieldKey} label={label} value={form[fieldKey]} fallback={fallback} onChange={(color) => setForm((current) => ({ ...current, [fieldKey]: color }))} />
+                ))}
+              </div>
+            </div>
+            <button className="btn" style={{ marginTop: 18 }} type="submit">Salvar cores</button>
           </form>
         )}
 
@@ -355,6 +504,7 @@ export default function Admin() {
           </div>
         )}
 
+        {tab === 'solucoes' && <SolutionsAdmin />}
         {tab === 'produtos' && <CatalogAdmin />}
 
         {tab === 'equipe' && (

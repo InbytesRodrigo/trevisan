@@ -5,7 +5,6 @@ const categories = [
   ['impressoras', 'Impressoras'],
   ['multifuncionais', 'Multifuncionais'],
   ['scanners', 'Scanners'],
-  ['largo-formato', 'Largo Formato'],
 ];
 
 const blank = {
@@ -84,7 +83,6 @@ export default function CatalogAdmin() {
         <div className="field"><label>Preço (R$)</label><input type="number" min="0" step="0.01" placeholder="Em branco: Consulte valores" value={form.price ?? ''} onChange={(event) => setField('price', event.target.value)} /></div>
         <div className="field"><label>Preço anterior (R$)</label><input type="number" min="0" step="0.01" value={form.oldPrice ?? ''} onChange={(event) => setField('oldPrice', event.target.value)} /></div>
         <div className="field"><label>Estoque</label><input type="number" min="0" required value={form.stock} onChange={(event) => setField('stock', event.target.value)} /></div>
-        <div className="field"><label>SKU</label><input value={form.sku} onChange={(event) => setField('sku', event.target.value)} /></div>
       </div>
       <div className="row" style={{ marginTop: 12 }}>
         <div className="field"><label>Tipo de impressão</label><select value={form.attributes.tipo_impressao} onChange={(event) => setAttribute('tipo_impressao', event.target.value)}><option>Colorido</option><option>Monocromatico</option></select></div>

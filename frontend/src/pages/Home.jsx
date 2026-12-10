@@ -27,6 +27,7 @@ const formatPrice = (value) => Number(value).toLocaleString('pt-BR', { style: 'c
 export default function Home() {
   const { settings, products, solutions, segments } = useApp();
   const s = settings || {};
+  const activeSolutions = (solutions || []).filter((x) => x.active !== false);
   const [menu, setMenu] = useState(false);
   const [activeMenu, setActiveMenu] = useState('');
   const [sent, setSent] = useState(false);
@@ -122,7 +123,7 @@ export default function Home() {
             <li className={activeMenu === 'solutions' ? 'open' : ''}>
               <button type="button" onClick={() => toggleMenuGroup('solutions')} aria-expanded={activeMenu === 'solutions'}>{s.textMenuSolutions || 'Soluções'} <span className="menu-chevron">⌄</span></button>
               <div className="dropdown">
-                {(solutions || []).map((x) => (
+                {activeSolutions.map((x) => (
                   <a key={x.id} href="#solucoes" onClick={closeMenu}>{x.subtitle} - {x.title}</a>
                 ))}
               </div>
@@ -133,7 +134,6 @@ export default function Home() {
                 <Link to="/equipamentos?categoria=impressoras">Impressoras</Link>
                 <Link to="/equipamentos?categoria=multifuncionais">Multifuncionais</Link>
                 <Link to="/equipamentos?categoria=scanners">Scanners</Link>
-                <Link to="/equipamentos?categoria=largo-formato">Largo Formato</Link>
               </div>
             </li>
             <li className={activeMenu === 'segments' ? 'open' : ''}>
@@ -180,7 +180,7 @@ export default function Home() {
 
       <div className="container">
         <div className="solutions" id="solucoes">
-          {(solutions || []).map((x) => (
+          {activeSolutions.map((x) => (
             <a key={x.id} className="sol-card" href="#produtos" data-track={`Solução: ${x.title}`} style={{ background: x.color }}>
               <div className="kicker">{x.subtitle}</div>
               <h3>{x.title}</h3>
@@ -309,7 +309,7 @@ export default function Home() {
           <div>
             <h4>{s.textFooterSolutions || 'Solucoes'}</h4>
             <ul>
-              {(solutions || []).map((x) => <li key={x.id}><a href="#solucoes">{x.title}</a></li>)}
+              {activeSolutions.map((x) => <li key={x.id}><a href="#solucoes">{x.title}</a></li>)}
             </ul>
           </div>
           <div>

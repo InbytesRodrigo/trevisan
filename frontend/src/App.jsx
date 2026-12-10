@@ -8,6 +8,7 @@ import Admin from './pages/Admin.jsx';
 import Seller from './pages/Seller.jsx';
 import ContactBubbles from './components/ContactBubbles.jsx';
 import { trackClickedItem, trackSiteEvent } from './analytics.js';
+import { siteThemeStyle } from './theme.js';
 
 const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
@@ -73,6 +74,12 @@ export default function App() {
       })
       .catch(() => {});
   }, [loc.pathname]);
+
+  useEffect(() => {
+    if (!settings) return;
+    const root = document.documentElement;
+    Object.entries(siteThemeStyle(settings)).forEach(([name, value]) => root.style.setProperty(name, value));
+  }, [settings]);
 
   useEffect(() => {
     const t = getToken();

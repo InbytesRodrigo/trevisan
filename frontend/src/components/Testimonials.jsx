@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
+import { useApp } from '../App.jsx';
 
 const emptyForm = { authorName: '', company: '', role: '', rating: 5, message: '', consent: false, website: '' };
 
@@ -8,6 +9,8 @@ function Stars({ rating }) {
 }
 
 export default function Testimonials() {
+  const { settings } = useApp();
+  const s = settings || {};
   const [items, setItems] = useState([]);
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -65,8 +68,8 @@ export default function Testimonials() {
   return <section className="section reviews-section" id="avaliacoes">
     <div className="container">
       <div className="reviews-heading">
-        <div><span className="reviews-eyebrow">EXPERIÊNCIAS REAIS</span><h2>O que as empresas dizem sobre nós</h2><p>Avaliações publicadas após análise da nossa equipe.</p></div>
-        <button className="btn review-add-button" type="button" onClick={() => { setFormOpen((value) => !value); setSent(false); }}>Deixe sua avaliação <span>→</span></button>
+        <div><span className="reviews-eyebrow">{s.textReviewsEyebrow || 'EXPERIÊNCIAS REAIS'}</span><h2>{s.textReviewsTitle || 'O que as empresas dizem sobre nós'}</h2><p>{s.textReviewsLead || 'Avaliações publicadas após análise da nossa equipe.'}</p></div>
+        <button className="btn review-add-button" type="button" onClick={() => { setFormOpen((value) => !value); setSent(false); }}>{s.textReviewsButton || 'Deixe sua avaliação'} <span>→</span></button>
       </div>
       {items.length > 0 ? <div className="reviews-carousel-wrap">
         <div className="reviews-carousel" ref={carousel} aria-label="Avaliações de clientes">

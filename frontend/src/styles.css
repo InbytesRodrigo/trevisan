@@ -259,7 +259,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.25; le
 /* Solutions strip */
 .solutions {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   margin-top: -70px;
   position: relative;
   z-index: 2;
@@ -407,12 +407,15 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.25; le
 }
 .prod-card:hover { box-shadow: 1px 5px 20px rgba(161,161,161,.28); }
 .prod-img {
-  height: 160px;
-  background: linear-gradient(135deg, #eef2ff, #dce8ff);
+  aspect-ratio: 4 / 3;
+  height: auto;
+  padding: 18px;
+  background: #f4f7ff;
   display: grid; place-items: center;
   color: var(--navy); font-weight: 700;
+  overflow: hidden;
 }
-.prod-img img { width: 100%; height: 160px; object-fit: cover; }
+.prod-img img { width: 100%; height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .prod-img.catalog-highlight { background: #eef2fb; }
 .prod-img.catalog-highlight img { object-fit: contain; }
 .prod-body { padding: 18px 20px 24px; flex: 1; display: flex; flex-direction: column; }
@@ -472,7 +475,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.25; le
 .foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 28px; }
 .footer h4 { color: var(--footer-text, #fff); margin-bottom: 14px; font-size: 16px; }
 .footer-brand { display: inline-block; margin-bottom: 14px; }
-.footer-brand img { max-width: 240px; max-height: 84px; object-fit: contain; background: #0b0a4a; padding: 10px 14px; border-radius: 14px; }
+.footer-brand img { max-width: 240px; max-height: 84px; object-fit: contain; }
 .footer-address { margin-top: 12px; font-style: normal; line-height: 1.6; max-width: 340px; }
 .footer-address a:hover { text-decoration: underline; }
 .footer ul { list-style: none; }
@@ -887,7 +890,8 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.25; le
   .lead { font-size: 15.5px; line-height: 1.55; margin-bottom: 26px; }
   .seg-card { border-radius: 22px; }
   .prod-card { border-radius: 22px; }
-  .prod-img, .prod-img img { height: 190px; }
+  .prod-img { height: auto; padding: 14px; }
+  .prod-img img { height: 100%; }
   .contact-wrap { gap: 26px; grid-template-columns: minmax(0,1fr); }
   .contact-wrap > *, .box-form, .form-grid, .field { min-width: 0; }
   .box-form { padding: 24px 20px; border-radius: 24px; }
