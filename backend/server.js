@@ -44,10 +44,10 @@ function writeDB(name, data) {
 }
 
 const defaultChatFlow = [
-  { id: 'f1', text: 'Oi, esta visitando nosso site', waitFor: 'none', typingMs: 1400 },
-  { id: 'f2', text: 'Como vc se chama?', waitFor: 'name', typingMs: 1100 },
+  { id: 'f1', text: 'Oi, está visitando nosso site', waitFor: 'none', typingMs: 1400 },
+  { id: 'f2', text: 'Como você se chama?', waitFor: 'name', typingMs: 1100 },
   { id: 'f3', text: 'Prazer, {name}! Em que posso te ajudar hoje?', waitFor: 'any', typingMs: 1600 },
-  { id: 'f4', text: 'Show. Vou te conectar com um especialista agora, so um instante.', waitFor: 'none', typingMs: 1300 },
+  { id: 'f4', text: 'Show. Vou te conectar com um especialista agora, só um instante.', waitFor: 'none', typingMs: 1300 },
 ];
 
 const defaultSettings = {
@@ -55,8 +55,8 @@ const defaultSettings = {
   tagline: 'Outsourcing de Equipamentos de TI para Empresas',
   heroTitle: 'Há 10 anos, líder em outsourcing de equipamentos de TI',
   heroSubtitle:
-    'Quem tem a estrutura certa, navega com mais tranquilidade. O GrupoTrevisan e o parceiro de outsourcing de equipamentos ideal para a sua operacao.',
-  heroCta: 'Conte com nossas solucoes',
+    'Quem tem a estrutura certa, navega com mais tranquilidade. O GrupoTrevisan é o parceiro de outsourcing de equipamentos ideal para a sua operação.',
+  heroCta: 'Conte com nossas soluções',
   heroImage: '/img/hero.jpg',
   logo: '',
   logoWhite: '',
@@ -100,17 +100,17 @@ const defaultSettings = {
   textCareers: 'Trabalhe conosco',
   textEsg: 'ESG',
   textReviews: 'Avaliações',
-  textSegmentsLead: 'Solucoes completas para sua empresa, seja qual for a area de atuacao',
+  textSegmentsLead: 'Soluções completas para sua empresa, seja qual for a área de atuação',
   textSegmentsTitle: 'Segmentos',
   textReadMore: 'Saiba mais',
   textSolutionMore: 'Saiba mais',
   textProductsTitle: 'Equipamentos em destaque',
-  textProductsLead: 'Equipamentos prontos para a operacao da sua empresa, com suporte e gestao incluidos.',
+  textProductsLead: 'Equipamentos prontos para a operação da sua empresa, com suporte e gestão incluídos.',
   textProductMore: 'Ver equipamento',
   textProductsCta: 'Ver catálogo completo',
   textPriceFallback: 'Consulte valores',
-  textContactTitle: 'Conheca nossas solucoes e fale com nossos especialistas',
-  textContactLead: 'Queremos te ajudar a solucionar os desafios na gestao de equipamentos de TI e tornar o seu dia a dia ainda mais simples. Vamos conversar?',
+  textContactTitle: 'Conheça nossas soluções e fale com nossos especialistas',
+  textContactLead: 'Queremos te ajudar a solucionar os desafios na gestão de equipamentos de TI e tornar o seu dia a dia ainda mais simples. Vamos conversar?',
   textFormName: 'Seu nome',
   textFormLastName: 'Sobrenome',
   textFormCompany: 'Empresa',
@@ -119,17 +119,17 @@ const defaultSettings = {
   textFormEmail: 'E-mail corporativo',
   textFormPillar: 'Sobre qual pilar deseja falar?',
   textFormPillarPlaceholder: 'Selecione',
-  textFormPillars: 'Impressoras e Multifuncionais\nNotebooks e Desktops\nSmartphones e Tablets\nImpressoras Termicas e Coletores\nVideoconferencia',
+  textFormPillars: 'Impressoras e Multifuncionais\nNotebooks e Desktops\nSmartphones e Tablets\nImpressoras Térmicas e Coletores\nVideoconferência',
   textFormMessage: 'Como podemos ajudar',
-  textFormConsent: 'Concordo em receber conteudo educacional e promocional relacionado aos produtos e servicos.',
+  textFormConsent: 'Concordo em receber conteúdo educacional e promocional relacionado aos produtos e serviços.',
   textFormSubmit: 'Enviar',
   textFormSuccess: 'Recebemos seu contato. Um especialista vai retornar em breve.',
   textFooterInstitutional: 'Institucional',
-  textFooterSolutions: 'Solucoes',
+  textFooterSolutions: 'Soluções',
   textFooterService: 'Atendimento',
-  textPrivacy: 'Politica de privacidade',
-  textQuote: 'Solicite um orcamento',
-  textSellerArea: 'Area do vendedor',
+  textPrivacy: 'Política de privacidade',
+  textQuote: 'Solicite um orçamento',
+  textSellerArea: 'Área do vendedor',
   textAdminLink: 'Admin',
   textReviewsEyebrow: 'EXPERIÊNCIAS REAIS',
   textReviewsTitle: 'O que as empresas dizem sobre nós',
@@ -177,7 +177,7 @@ const defaultProducts = [
     id: 'p3',
     name: 'Smartphone Corporativo',
     category: 'Smartphones e Tablets',
-    description: 'Mobilidade e seguranca para equipes de campo e atendimento.',
+    description: 'Mobilidade e segurança para equipes de campo e atendimento.',
     image: '/img/phone.jpg',
     featured: true,
     price: 'Sob consulta',
@@ -199,7 +199,7 @@ const defaultSolutions = [
     title: 'Impressoras e Multifuncionais',
     subtitle: 'TSIPrinter',
     description:
-      'Agilidade e controle para imprimir, digitalizar e gerenciar documentos, com toda seguranca e protecao de dados.',
+      'Agilidade e controle para imprimir, digitalizar e gerenciar documentos, com toda segurança e proteção de dados.',
     color: '#0065ff',
   },
   {
@@ -207,7 +207,7 @@ const defaultSolutions = [
     title: 'Smartphones e Tablets',
     subtitle: 'TSIMobile',
     description:
-      'Conecte sua equipe com a locacao de smartphones e tablets configurados para o seu negocio.',
+      'Conecte sua equipe com a locação de smartphones e tablets configurados para o seu negócio.',
     color: '#00c5ff',
   },
   {
@@ -215,15 +215,15 @@ const defaultSolutions = [
     title: 'Notebooks e Desktops',
     subtitle: 'TSIPC',
     description:
-      'Solucao de locacao de notebooks e computadores, com todo suporte para otimizar os processos.',
+      'Solução de locação de notebooks e computadores, com todo suporte para otimizar os processos.',
     color: '#7100bb',
   },
   {
     id: 's4',
-    title: 'Impressoras Termicas e Coletores',
+    title: 'Impressoras Térmicas e Coletores',
     subtitle: 'TSIAutomation',
     description:
-      'Equipamentos robustos para facilitar o acesso as informacoes em qualquer ambiente.',
+      'Equipamentos robustos para facilitar o acesso às informações em qualquer ambiente.',
     color: '#d000bb',
   },
 ];
@@ -231,24 +231,24 @@ const defaultSolutions = [
 const defaultSegments = [
   {
     id: 'g1',
-    title: 'Logistica',
+    title: 'Logística',
     image: '/img/logistica.jpg',
     description:
-      'Do backoffice a entrega, passando pelo warehouse e o carregamento, automatize seus processos logisticos.',
+      'Do backoffice à entrega, passando pelo warehouse e o carregamento, automatize seus processos logísticos.',
   },
   {
     id: 'g2',
-    title: 'Educacao',
+    title: 'Educação',
     image: '/img/educacao.jpg',
     description:
       'Modernize seu campus com equipamentos pensados para o ambiente educacional.',
   },
   {
     id: 'g3',
-    title: 'Saude',
+    title: 'Saúde',
     image: '/img/saude.jpg',
     description:
-      'Tecnologia completa para clinicas, hospitais e laboratorios, da equipe medica ao backoffice.',
+      'Tecnologia completa para clínicas, hospitais e laboratórios, da equipe médica ao backoffice.',
   },
   {
     id: 'g4',
@@ -259,17 +259,17 @@ const defaultSegments = [
   },
   {
     id: 'g5',
-    title: 'Industria',
+    title: 'Indústria',
     image: '/img/industria.jpg',
     description:
-      'Transforme as etapas de producao do backoffice ao recebimento e expedicao.',
+      'Transforme as etapas de produção do backoffice ao recebimento e expedição.',
   },
   {
     id: 'g6',
     title: 'Governo',
     image: '/img/governo.jpg',
     description:
-      'Atendimento as demandas mais complexas com outsourcing para instituicoes publicas.',
+      'Atendimento às demandas mais complexas com outsourcing para instituições públicas.',
   },
 ];
 
@@ -328,7 +328,7 @@ app.use('/uploads', express.static(UPLOAD_DIR));
 function auth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.replace('Bearer ', '');
-  if (!token) return res.status(401).json({ error: 'Nao autenticado' });
+  if (!token) return res.status(401).json({ error: 'Não autenticado' });
   try {
     req.user = jwt.verify(token, JWT_SECRET);
     next();
@@ -409,7 +409,7 @@ app.post('/api/catalog-products', auth, adminOnly, (req, res) => {
 app.put('/api/catalog-products/:id', auth, adminOnly, (req, res) => {
   const products = readDB('catalog-products', catalogDefaults);
   const index = products.findIndex((product) => String(product.id) === req.params.id);
-  if (index < 0) return res.status(404).json({ error: 'Nao encontrado' });
+  if (index < 0) return res.status(404).json({ error: 'Não encontrado' });
   products[index] = { ...products[index], ...req.body, id: products[index].id };
   writeDB('catalog-products', products);
   res.json(products[index]);
@@ -432,7 +432,7 @@ app.post('/api/products', auth, adminOnly, (req, res) => {
 app.put('/api/products/:id', auth, adminOnly, (req, res) => {
   const products = readDB('products', []);
   const idx = products.findIndex((p) => p.id === req.params.id);
-  if (idx < 0) return res.status(404).json({ error: 'Nao encontrado' });
+  if (idx < 0) return res.status(404).json({ error: 'Não encontrado' });
   products[idx] = { ...products[idx], ...req.body, id: products[idx].id };
   writeDB('products', products);
   res.json(products[idx]);
@@ -462,7 +462,7 @@ app.get('/api/files', auth, (_req, res) => {
 });
 
 app.post('/api/upload', auth, upload.single('file'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'Arquivo obrigatorio' });
+  if (!req.file) return res.status(400).json({ error: 'Arquivo obrigatório' });
   const files = readDB('files', []);
   const item = {
     id: uuidv4(),
@@ -482,7 +482,7 @@ app.post('/api/upload', auth, upload.single('file'), (req, res) => {
 app.post('/api/files/:id/delete', auth, adminOnly, (req, res) => {
   const files = readDB('files', []);
   const item = files.find((f) => f.id === req.params.id);
-  if (!item) return res.status(404).json({ error: 'Nao encontrado' });
+  if (!item) return res.status(404).json({ error: 'Não encontrado' });
   writeDB(
     'files',
     files.filter((f) => f.id !== req.params.id)
@@ -495,7 +495,7 @@ app.post('/api/auth/login', (req, res) => {
   const users = readDB('users', defaultUsers);
   const user = users.find((u) => u.email === email);
   if (!user || !bcrypt.compareSync(password || '', user.password)) {
-    return res.status(401).json({ error: 'Email ou senha invalidos' });
+    return res.status(401).json({ error: 'E-mail ou senha inválidos' });
   }
   const token = jwt.sign(publicUser(user), JWT_SECRET, { expiresIn: '7d' });
   res.json({ token, user: publicUser(user) });
@@ -504,7 +504,7 @@ app.post('/api/auth/login', (req, res) => {
 app.get('/api/auth/me', auth, (req, res) => {
   const users = readDB('users', defaultUsers);
   const user = users.find((u) => u.id === req.user.id);
-  if (!user) return res.status(401).json({ error: 'Usuario nao encontrado' });
+  if (!user) return res.status(401).json({ error: 'Usuário não encontrado' });
   res.json(publicUser(user));
 });
 
@@ -514,8 +514,8 @@ app.post('/api/auth/admin-credentials', auth, adminOnly, (req, res) => {
   if (!email || password.length < 12) return res.status(400).json({ error: 'Informe e-mail e senha de ao menos 12 caracteres' });
   const users = readDB('users', []);
   const idx = users.findIndex((item) => item.id === req.user.id);
-  if (idx < 0) return res.status(404).json({ error: 'Usuario nao encontrado' });
-  if (users.some((item) => item.email === email && item.id !== req.user.id)) return res.status(400).json({ error: 'E-mail ja cadastrado' });
+  if (idx < 0) return res.status(404).json({ error: 'Usuário não encontrado' });
+  if (users.some((item) => item.email === email && item.id !== req.user.id)) return res.status(400).json({ error: 'E-mail já cadastrado' });
   users[idx] = { ...users[idx], email, password: bcrypt.hashSync(password, 12) };
   writeDB('users', users);
   res.json(publicUser(users[idx]));
@@ -532,7 +532,7 @@ app.post('/api/users', auth, adminOnly, (req, res) => {
     return res.status(400).json({ error: 'Informe nome, e-mail, senha de ao menos 12 caracteres e perfil' });
   }
   if (users.some((u) => u.email === email)) {
-    return res.status(400).json({ error: 'Email ja cadastrado' });
+    return res.status(400).json({ error: 'E-mail já cadastrado' });
   }
   const user = {
     id: uuidv4(),
@@ -553,7 +553,7 @@ app.get('/api/leads', auth, (_req, res) => {
 app.delete('/api/leads/:id', auth, (req, res) => {
   const leads = readDB('leads', []);
   const next = leads.filter((lead) => lead.id !== req.params.id);
-  if (next.length === leads.length) return res.status(404).json({ error: 'Lead nao encontrado' });
+  if (next.length === leads.length) return res.status(404).json({ error: 'Lead não encontrado' });
   writeDB('leads', next);
   res.json({ ok: true });
 });
@@ -621,7 +621,7 @@ app.get('/api/chats', auth, (_req, res) => {
 app.post('/api/chats/:id/presence', (req, res) => {
   const chats = readDB('chats', []);
   const chat = chats.find((item) => item.id === req.params.id);
-  if (!chat) return res.status(404).json({ error: 'Chat nao encontrado' });
+  if (!chat) return res.status(404).json({ error: 'Chat não encontrado' });
   if (req.headers['x-visitor-key'] !== chat.visitorKey) return res.status(403).json({ error: 'Acesso negado' });
   chat.lastSeenAt = Date.now();
   chat.visitorPage = String(req.body?.visitorPage || chat.visitorPage || '/').slice(0, 150);
@@ -631,7 +631,7 @@ app.post('/api/chats/:id/presence', (req, res) => {
 
 app.get('/api/chats/:id', (req, res) => {
   const chat = readDB('chats', []).find((item) => item.id === req.params.id);
-  if (!chat) return res.status(404).json({ error: 'Chat nao encontrado' });
+  if (!chat) return res.status(404).json({ error: 'Chat não encontrado' });
   let authorized = req.headers['x-visitor-key'] && req.headers['x-visitor-key'] === chat.visitorKey;
   try { if (req.headers.authorization) authorized = Boolean(jwt.verify(req.headers.authorization.replace(/^Bearer\s+/i, ''), JWT_SECRET)); } catch {}
   if (!authorized) return res.status(403).json({ error: 'Acesso negado' });
@@ -641,7 +641,7 @@ app.get('/api/chats/:id', (req, res) => {
 
 app.get('/api/chats/:id/messages', (req, res) => {
   const chat = readDB('chats', []).find((item) => item.id === req.params.id);
-  if (!chat) return res.status(404).json({ error: 'Chat nao encontrado' });
+  if (!chat) return res.status(404).json({ error: 'Chat não encontrado' });
   let authorized = req.headers['x-visitor-key'] && req.headers['x-visitor-key'] === chat.visitorKey;
   try { if (req.headers.authorization) authorized = Boolean(jwt.verify(req.headers.authorization.replace(/^Bearer\s+/i, ''), JWT_SECRET)); } catch {}
   if (!authorized) return res.status(403).json({ error: 'Acesso negado' });
@@ -652,7 +652,7 @@ app.get('/api/chats/:id/messages', (req, res) => {
 app.post('/api/chats/:id/messages', (req, res) => {
   const chats = readDB('chats', []);
   const idx = chats.findIndex((chat) => chat.id === req.params.id);
-  if (idx < 0) return res.status(404).json({ error: 'Chat nao encontrado' });
+  if (idx < 0) return res.status(404).json({ error: 'Chat não encontrado' });
   let user = null;
   try { if (req.headers.authorization) user = jwt.verify(req.headers.authorization.replace(/^Bearer\s+/i, ''), JWT_SECRET); } catch {}
   if (!user && req.headers['x-visitor-key'] !== chats[idx].visitorKey) return res.status(403).json({ error: 'Acesso negado' });
@@ -661,7 +661,7 @@ app.post('/api/chats/:id/messages', (req, res) => {
   if (!value && !audioUrl) return res.status(400).json({ error: 'Mensagem vazia' });
   const automated = Boolean(req.body.automated) && !user;
   const chatSettings = automated ? { ...defaultSettings, ...readDB('settings', defaultSettings) } : null;
-  if (automated && !chatFlow.validAutomatedStep(req.body, chats[idx], chatSettings)) return res.status(403).json({ error: 'Etapa automatica invalida' });
+  if (automated && !chatFlow.validAutomatedStep(req.body, chats[idx], chatSettings)) return res.status(403).json({ error: 'Etapa automática inválida' });
   const messages = readDB('messages', []);
   const flowStepId = automated ? String(req.body.flowStepId || '').slice(0, 80) : '';
   if (flowStepId) {
@@ -671,7 +671,7 @@ app.post('/api/chats/:id/messages', (req, res) => {
   const message = { id: uuidv4(), chatId: chats[idx].id, text: value, audioUrl, from: user || automated ? 'seller' : 'visitor', automated, flowStepId, senderName: user?.name || (automated ? String(chatSettings.chatAgentName || 'Atendimento').slice(0, 100) : chats[idx].visitorName), createdAt: Date.now() };
   messages.push(message);
   writeDB('messages', messages);
-  chats[idx].lastMessage = value || 'Mensagem de audio';
+  chats[idx].lastMessage = value || 'Mensagem de áudio';
   chats[idx].lastMessageAt = message.createdAt;
   if (user) { chats[idx].unreadSeller = 0; chats[idx].unreadVisitor = (chats[idx].unreadVisitor || 0) + 1; chats[idx].status = 'open'; }
   else if (!automated) {
@@ -688,7 +688,7 @@ app.post('/api/chats/:id/messages', (req, res) => {
 app.post('/api/chats/:id/read', (req, res) => {
   const chats = readDB('chats', []);
   const idx = chats.findIndex((chat) => chat.id === req.params.id);
-  if (idx < 0) return res.status(404).json({ error: 'Chat nao encontrado' });
+  if (idx < 0) return res.status(404).json({ error: 'Chat não encontrado' });
   let user = null;
   try { if (req.headers.authorization) user = jwt.verify(req.headers.authorization.replace(/^Bearer\s+/i, ''), JWT_SECRET); } catch {}
   if (!user && req.headers['x-visitor-key'] !== chats[idx].visitorKey) return res.status(403).json({ error: 'Acesso negado' });
@@ -725,7 +725,7 @@ app.post('/api/chats', (req, res) => {
 app.post('/api/chats/:id/assign', auth, (req, res) => {
   const chats = readDB('chats', []);
   const idx = chats.findIndex((c) => c.id === req.params.id);
-  if (idx < 0) return res.status(404).json({ error: 'Chat nao encontrado' });
+  if (idx < 0) return res.status(404).json({ error: 'Chat não encontrado' });
   chats[idx].assignedTo = req.user.id;
   chats[idx].assignedName = req.user.name;
   chats[idx].status = 'open';
@@ -738,7 +738,7 @@ app.post('/api/chats/:id/assign', auth, (req, res) => {
 app.post('/api/chats/:id/close', auth, (req, res) => {
   const chats = readDB('chats', []);
   const idx = chats.findIndex((c) => c.id === req.params.id);
-  if (idx < 0) return res.status(404).json({ error: 'Chat nao encontrado' });
+  if (idx < 0) return res.status(404).json({ error: 'Chat não encontrado' });
   chats[idx].status = 'closed';
   writeDB('chats', chats);
   io.to('sellers').emit('chat:updated', chats[idx]);
@@ -749,7 +749,7 @@ app.post('/api/chats/:id/close', auth, (req, res) => {
 app.delete('/api/chats/:id', auth, (req, res) => {
   const chats = readDB('chats', []);
   const next = chats.filter((chat) => chat.id !== req.params.id);
-  if (next.length === chats.length) return res.status(404).json({ error: 'Chat nao encontrado' });
+  if (next.length === chats.length) return res.status(404).json({ error: 'Chat não encontrado' });
   writeDB('chats', next);
   writeDB('messages', readDB('messages', []).filter((message) => message.chatId !== req.params.id));
   io.to('sellers').emit('chat:deleted', { id: req.params.id });

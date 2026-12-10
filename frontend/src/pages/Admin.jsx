@@ -208,7 +208,7 @@ export default function Admin() {
       await api('/api/users', { method: 'POST', body: JSON.stringify(seller) });
       setUsers(await api('/api/users'));
       setSeller({ name: '', email: '', password: '', role: 'seller' });
-      setMsg('Usuario criado');
+      setMsg('Usuário criado');
     } catch (error) { setMsg(error.message); }
   };
 
@@ -276,7 +276,7 @@ export default function Admin() {
             </div>
             <div className="row" style={{ marginTop: 12 }}>
               <div className="field"><label>E-mail</label><input value={form.email || ''} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
-              <div className="field"><label>Endereco</label><input value={form.address || ''} onChange={(e) => setForm({ ...form, address: e.target.value })} /></div>
+              <div className="field"><label>Endereço</label><input value={form.address || ''} onChange={(e) => setForm({ ...form, address: e.target.value })} /></div>
             </div>
             <div className="field" style={{ marginTop: 12 }}>
               <label htmlFor="instagram-handle">@ do Instagram</label>

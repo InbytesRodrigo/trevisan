@@ -13,6 +13,6 @@ export default async function handler(request) {
     return new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
   } catch (error) {
     console.error('Page error', error);
-    return new Response('Erro ao carregar a pagina', { status: 500 });
+    return new Response('Erro ao carregar a página', { status: 500 });
   }
 }

@@ -25,7 +25,7 @@ const renameSolutions = (solutions) => (Array.isArray(solutions) ? solutions : [
 
 async function permission(request, role = 'seller') {
   const user = await currentUser(request);
-  if (!user) return { error: fail('Nao autenticado', 401) };
+  if (!user) return { error: fail('Não autenticado', 401) };
   if (role === 'admin' && user.role !== 'admin') return { error: fail('Acesso negado', 403) };
   return { user };
 }
@@ -82,7 +82,7 @@ export default async function handler(request) {
       if (method === 'PUT' && parts.length === 2) {
         const id = safeId(parts[1]);
         const current = await getDocument('catalog-products', id);
-        if (!current) return fail('Produto nao encontrado', 404);
+        if (!current) return fail('Produto não encontrado', 404);
         const next = { ...current, ...body, id: current.id };
         await putDocument('catalog-products', id, next);
         return json(next);
@@ -101,7 +101,7 @@ export default async function handler(request) {
       if (collection === 'solutions' && method === 'PUT' && path === '/solutions') {
         const { error } = await permission(request, 'admin'); if (error) return error;
         const body = await getBody(request);
-        if (!Array.isArray(body)) return fail('Lista invalida');
+        if (!Array.isArray(body)) return fail('Lista inválida');
         await putSingleton('solutions', body);
         return json(body);
       }
@@ -116,7 +116,7 @@ export default async function handler(request) {
       }
       if (method === 'PUT' && parts.length === 2) {
         const index = products.findIndex((item) => String(item.id) === parts[1]);
-        if (index < 0) return fail('Produto nao encontrado', 404);
+        if (index < 0) return fail('Produto não encontrado', 404);
         products[index] = { ...products[index], ...body, id: products[index].id };
         await putSingleton('products', products); return json(products[index]);
       }
@@ -153,7 +153,7 @@ export default async function handler(request) {
     if (method === 'POST' && path === '/auth/login') {
       const body = await getBody(request);
       const result = await login(body.email, body.password);
-      return result ? json(result) : fail('Email ou senha invalidos', 401);
+      return result ? json(result) : fail('E-mail ou senha inválidos', 401);
     }
     if (method === 'GET' && path === '/auth/me') {
       const { user, error } = await permission(request); return error || json(publicUser(user));
@@ -184,9 +184,9 @@ export default async function handler(request) {
       const { error } = await permission(request); if (error) return error;
       const form = await request.formData();
       const file = form.get('file');
-      if (!file || !file.name || file.size > 20 * 1024 * 1024) return fail('Arquivo obrigatorio ou maior que 20 MB');
+      if (!file || !file.name || file.size > 20 * 1024 * 1024) return fail('Arquivo obrigatório ou maior que 20 MB');
       const allowed = /^(image\/(png|jpeg|webp|gif|x-icon|svg\+xml)|audio\/(mpeg|mp3|mp4|x-m4a|aac|ogg|webm|wav|x-wav|wave)|application\/pdf)$/;
-      if (!allowed.test(file.type)) return fail('Tipo de arquivo nao permitido');
+      if (!allowed.test(file.type)) return fail('Tipo de arquivo não permitido');
       const filename = `${randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100)}`;
       await getStore('site-uploads').set(filename, file, { metadata: { contentType: file.type } });
       const item = { id: randomUUID(), originalName: file.name, filename, url: `/uploads/${filename}`, mimetype: file.type, size: file.size, type: String(form.get('type') || 'file'), createdAt: Date.now() };
@@ -196,7 +196,7 @@ export default async function handler(request) {
     if (method === 'POST' && parts[0] === 'files' && parts[2] === 'delete') {
       const { error } = await permission(request, 'admin'); if (error) return error;
       const item = await getDocument('files', safeId(parts[1]));
-      if (!item) return fail('Arquivo nao encontrado', 404);
+      if (!item) return fail('Arquivo não encontrado', 404);
       await getStore('site-uploads').delete(item.filename);
       await deleteDocument('files', item.id);
       return json({ ok: true });
@@ -271,7 +271,7 @@ export default async function handler(request) {
     }
     if (parts[0] === 'chats' && parts[1]) {
       const chat = await getDocument('chats', safeId(parts[1]));
-      if (!chat) return fail('Chat nao encontrado', 404);
+      if (!chat) return fail('Chat não encontrado', 404);
       const user = await currentUser(request);
       const visitorKey = request.headers.get('x-visitor-key') || url.searchParams.get('key');
       if (!user && visitorKey !== chat.visitorKey) return fail('Acesso negado', 403);
@@ -297,7 +297,7 @@ export default async function handler(request) {
         if (!value && !audioUrl) return fail('Mensagem vazia');
         const automated = Boolean(body.automated) && !user;
         const chatSettings = automated ? { ...defaultSettings(), ...await getSingleton('settings') } : null;
-        if (automated && !chatFlow.validAutomatedStep(body, chat, chatSettings)) return fail('Etapa automatica invalida', 403);
+        if (automated && !chatFlow.validAutomatedStep(body, chat, chatSettings)) return fail('Etapa automática inválida', 403);
         const from = user || automated ? 'seller' : 'visitor';
         const flowStepId = automated ? String(body.flowStepId || '').slice(0, 80) : '';
         if (flowStepId) {
@@ -306,7 +306,7 @@ export default async function handler(request) {
         }
         const message = { id: randomUUID(), chatId: chat.id, text: value, audioUrl, from, automated, flowStepId, senderName: user?.name || (automated ? String(chatSettings.chatAgentName || 'Atendimento').slice(0, 100) : chat.visitorName), createdAt: Date.now() };
         await putDocument('messages', message.id, message);
-        chat.lastMessage = value || 'Mensagem de audio'; chat.lastMessageAt = message.createdAt;
+        chat.lastMessage = value || 'Mensagem de áudio'; chat.lastMessageAt = message.createdAt;
         if (from === 'visitor') {
           for (const field of ['visitorName', 'visitorPhone', 'visitorEmail']) if (body[field]) chat[field] = String(body[field]).slice(0, 150);
           chat.lastVisitorAt = message.createdAt; chat.unreadSeller += 1;
@@ -330,7 +330,7 @@ export default async function handler(request) {
       }
     }
 
-    return fail('Rota nao encontrada', 404);
+    return fail('Rota não encontrada', 404);
   } catch (error) {
     console.error('API error', error);
     return fail('Erro interno. Tente novamente.', 500);

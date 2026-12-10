@@ -50,7 +50,7 @@ export async function addUser({ name, email, password, role }) {
   const normalized = String(email || '').trim().toLowerCase();
   if (!normalized || !name || !password || password.length < 12 || !['seller', 'admin'].includes(role)) throw new Error('Informe nome, e-mail, senha de ao menos 12 caracteres e perfil');
   const admin = await getDocument('admin-auth', 'primary');
-  if (normalized === String(admin?.email || process.env.ADMIN_EMAIL || '').trim().toLowerCase() || await getDocument('user-email', normalized)) throw new Error('E-mail ja cadastrado');
+  if (normalized === String(admin?.email || process.env.ADMIN_EMAIL || '').trim().toLowerCase() || await getDocument('user-email', normalized)) throw new Error('E-mail já cadastrado');
   const user = { id: randomUUID(), name: String(name).trim(), email: normalized, role, password: bcrypt.hashSync(password, 12) };
   await putDocument('users', user.id, user);
   await putDocument('user-email', normalized, { id: user.id });
@@ -60,7 +60,7 @@ export async function addUser({ name, email, password, role }) {
 export async function changeAdminCredentials({ email, password }) {
   const normalized = String(email || '').trim().toLowerCase();
   if (!normalized || !password || password.length < 12) throw new Error('Informe e-mail e senha de ao menos 12 caracteres');
-  if (await getDocument('user-email', normalized)) throw new Error('E-mail ja cadastrado');
+  if (await getDocument('user-email', normalized)) throw new Error('E-mail já cadastrado');
   const record = { email: normalized, password: bcrypt.hashSync(password, 12) };
   await putDocument('admin-auth', 'primary', record);
   return { id: 'admin-env', name: 'Administrador', email: normalized, role: 'admin' };

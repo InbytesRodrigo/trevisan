@@ -3,8 +3,8 @@
     "brandName": "GrupoTrevisan",
     "tagline": "Outsourcing de Equipamentos de TI para Empresas",
     "heroTitle": "Há 10 anos, líder em outsourcing de equipamentos de TI",
-    "heroSubtitle": "Quem tem a estrutura certa, navega com mais tranquilidade. O GrupoTrevisan e o parceiro de outsourcing de equipamentos ideal para a sua operacao.",
-    "heroCta": "Conte com nossas solucoes",
+    "heroSubtitle": "Quem tem a estrutura certa, navega com mais tranquilidade. O GrupoTrevisan é o parceiro de outsourcing de equipamentos ideal para a sua operação.",
+    "heroCta": "Conte com nossas soluções",
     "heroImage": "/img/hero.jpg",
     "logo": "",
     "logoWidth": 220,
@@ -49,17 +49,17 @@
     "textCareers": "Trabalhe conosco",
     "textEsg": "ESG",
     "textReviews": "Avaliações",
-    "textSegmentsLead": "Solucoes completas para sua empresa, seja qual for a area de atuacao",
+    "textSegmentsLead": "Soluções completas para sua empresa, seja qual for a área de atuação",
     "textSegmentsTitle": "Segmentos",
     "textReadMore": "Saiba mais",
     "textSolutionMore": "Saiba mais",
     "textProductsTitle": "Equipamentos em destaque",
-    "textProductsLead": "Equipamentos prontos para a operacao da sua empresa, com suporte e gestao incluidos.",
+    "textProductsLead": "Equipamentos prontos para a operação da sua empresa, com suporte e gestão incluídos.",
     "textProductMore": "Ver equipamento",
     "textProductsCta": "Ver catálogo completo",
     "textPriceFallback": "Consulte valores",
-    "textContactTitle": "Conheca nossas solucoes e fale com nossos especialistas",
-    "textContactLead": "Queremos te ajudar a solucionar os desafios na gestao de equipamentos de TI e tornar o seu dia a dia ainda mais simples. Vamos conversar?",
+    "textContactTitle": "Conheça nossas soluções e fale com nossos especialistas",
+    "textContactLead": "Queremos te ajudar a solucionar os desafios na gestão de equipamentos de TI e tornar o seu dia a dia ainda mais simples. Vamos conversar?",
     "textFormName": "Seu nome",
     "textFormLastName": "Sobrenome",
     "textFormCompany": "Empresa",
@@ -68,17 +68,17 @@
     "textFormEmail": "E-mail corporativo",
     "textFormPillar": "Sobre qual pilar deseja falar?",
     "textFormPillarPlaceholder": "Selecione",
-    "textFormPillars": "Impressoras e Multifuncionais\nNotebooks e Desktops\nSmartphones e Tablets\nImpressoras Termicas e Coletores\nVideoconferencia",
+    "textFormPillars": "Impressoras e Multifuncionais\nNotebooks e Desktops\nSmartphones e Tablets\nImpressoras Térmicas e Coletores\nVideoconferência",
     "textFormMessage": "Como podemos ajudar",
-    "textFormConsent": "Concordo em receber conteudo educacional e promocional relacionado aos produtos e servicos.",
+    "textFormConsent": "Concordo em receber conteúdo educacional e promocional relacionado aos produtos e serviços.",
     "textFormSubmit": "Enviar",
     "textFormSuccess": "Recebemos seu contato. Um especialista vai retornar em breve.",
     "textFooterInstitutional": "Institucional",
-    "textFooterSolutions": "Solucoes",
+    "textFooterSolutions": "Soluções",
     "textFooterService": "Atendimento",
-    "textPrivacy": "Politica de privacidade",
-    "textQuote": "Solicite um orcamento",
-    "textSellerArea": "Area do vendedor",
+    "textPrivacy": "Política de privacidade",
+    "textQuote": "Solicite um orçamento",
+    "textSellerArea": "Área do vendedor",
     "textAdminLink": "Admin",
     "textReviewsEyebrow": "EXPERIÊNCIAS REAIS",
     "textReviewsTitle": "O que as empresas dizem sobre nós",
@@ -95,13 +95,13 @@
     "chatFlow": [
       {
         "id": "f1",
-        "text": "Oi, esta visitando nosso site",
+        "text": "Oi, está visitando nosso site",
         "waitFor": "none",
         "typingMs": 1400
       },
       {
         "id": "f2",
-        "text": "Como vc se chama?",
+        "text": "Como você se chama?",
         "waitFor": "name",
         "typingMs": 1100
       },
@@ -113,7 +113,7 @@
       },
       {
         "id": "f4",
-        "text": "Show. Vou te conectar com um especialista agora, so um instante.",
+        "text": "Show. Vou te conectar com um especialista agora, só um instante.",
         "waitFor": "none",
         "typingMs": 1300
       }
@@ -142,7 +142,7 @@
       "id": "p3",
       "name": "Smartphone Corporativo",
       "category": "Smartphones e Tablets",
-      "description": "Mobilidade e seguranca para equipes de campo e atendimento.",
+      "description": "Mobilidade e segurança para equipes de campo e atendimento.",
       "image": "/img/phone.jpg",
       "featured": true,
       "price": "Sob consulta"
@@ -150,8 +150,8 @@
     {
       "id": "p4",
       "name": "Coletor de Dados Robusto",
-      "category": "Automacao",
-      "description": "Rastreabilidade em tempo real mesmo em ambientes criticos.",
+      "category": "Automação",
+      "description": "Rastreabilidade em tempo real mesmo em ambientes críticos.",
       "image": "/img/scanner.jpg",
       "featured": true,
       "price": "Sob consulta"
@@ -162,49 +162,49 @@
       "id": "s1",
       "title": "Impressoras e Multifuncionais",
       "subtitle": "TSIPrinter",
-      "description": "Agilidade e controle para imprimir, digitalizar e gerenciar documentos, com toda seguranca e protecao de dados.",
+      "description": "Agilidade e controle para imprimir, digitalizar e gerenciar documentos, com toda segurança e proteção de dados.",
       "color": "#0065ff"
     },
     {
       "id": "s2",
       "title": "Smartphones e Tablets",
       "subtitle": "TSIMobile",
-      "description": "Conecte sua equipe com a locacao de smartphones e tablets configurados para o seu negocio.",
+      "description": "Conecte sua equipe com a locação de smartphones e tablets configurados para o seu negócio.",
       "color": "#00c5ff"
     },
     {
       "id": "s3",
       "title": "Notebooks e Desktops",
       "subtitle": "TSIPC",
-      "description": "Solucao de locacao de notebooks e computadores, com todo suporte para otimizar os processos.",
+      "description": "Solução de locação de notebooks e computadores, com todo suporte para otimizar os processos.",
       "color": "#7100bb"
     },
     {
       "id": "s4",
-      "title": "Impressoras Termicas e Coletores",
+      "title": "Impressoras Térmicas e Coletores",
       "subtitle": "TSIAutomation",
-      "description": "Equipamentos robustos para facilitar o acesso as informacoes em qualquer ambiente.",
+      "description": "Equipamentos robustos para facilitar o acesso às informações em qualquer ambiente.",
       "color": "#d000bb"
     }
   ],
   "segments": [
     {
       "id": "g1",
-      "title": "Logistica",
+      "title": "Logística",
       "image": "/img/logistica.jpg",
-      "description": "Do backoffice a entrega, passando pelo warehouse e o carregamento, automatize seus processos logisticos."
+      "description": "Do backoffice à entrega, passando pelo warehouse e o carregamento, automatize seus processos logísticos."
     },
     {
       "id": "g2",
-      "title": "Educacao",
+      "title": "Educação",
       "image": "/img/educacao.jpg",
       "description": "Modernize seu campus com equipamentos pensados para o ambiente educacional."
     },
     {
       "id": "g3",
-      "title": "Saude",
+      "title": "Saúde",
       "image": "/img/saude.jpg",
-      "description": "Tecnologia completa para clinicas, hospitais e laboratorios, da equipe medica ao backoffice."
+      "description": "Tecnologia completa para clínicas, hospitais e laboratórios, da equipe médica ao backoffice."
     },
     {
       "id": "g4",
@@ -214,15 +214,15 @@
     },
     {
       "id": "g5",
-      "title": "Industria",
+      "title": "Indústria",
       "image": "/img/industria.jpg",
-      "description": "Transforme as etapas de producao do backoffice ao recebimento e expedicao."
+      "description": "Transforme as etapas de produção do backoffice ao recebimento e expedição."
     },
     {
       "id": "g6",
       "title": "Governo",
       "image": "/img/governo.jpg",
-      "description": "Atendimento as demandas mais complexas com outsourcing para instituicoes publicas."
+      "description": "Atendimento às demandas mais complexas com outsourcing para instituições públicas."
     }
   ]
 }

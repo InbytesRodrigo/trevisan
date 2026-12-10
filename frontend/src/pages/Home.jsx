@@ -6,19 +6,19 @@ import Testimonials from '../components/Testimonials.jsx';
 import { themeColor } from '../theme.js';
 
 const SEG_IMG = {
-  Logistica: '/img/logistica.jpg',
-  Educacao: '/img/educacao.jpg',
-  Saude: '/img/saude.jpg',
+  Logística: '/img/logistica.jpg',
+  Educação: '/img/educacao.jpg',
+  Saúde: '/img/saude.jpg',
   Varejo: '/img/varejo.jpg',
-  Industria: '/img/industria.jpg',
+  Indústria: '/img/industria.jpg',
   Governo: '/img/governo.jpg',
 };
 
 const DEFAULT_PILLARS = `Impressoras e Multifuncionais
 Notebooks e Desktops
 Smartphones e Tablets
-Impressoras Termicas e Coletores
-Videoconferencia`;
+Impressoras Térmicas e Coletores
+Videoconferência`;
 
 const PRICE_ON_REQUEST = 'Consulte valores';
 const hasPrice = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
@@ -165,7 +165,7 @@ export default function Home() {
           <p>{s.heroSubtitle}</p>
           <div className="hero-actions">
             <a className="btn-cta" href="#contato">
-              {s.heroCta || 'Conte com nossas solucoes'}
+              {s.heroCta || 'Conte com nossas soluções'}
               <span>→</span>
             </a>
             <div className="hero-seal" role="img" aria-label="Empresa desde 2009">
@@ -193,7 +193,7 @@ export default function Home() {
 
       <section className="section" id="segmentos">
         <div className="container">
-          <p className="lead">{s.textSegmentsLead || 'Solucoes completas para sua empresa, seja qual for a area de atuacao'}</p>
+          <p className="lead">{s.textSegmentsLead || 'Soluções completas para sua empresa, seja qual for a área de atuação'}</p>
           <h2>{s.textSegmentsTitle || 'Segmentos'}</h2>
           <div className="segments">
             {(segments || []).map((x) => (
@@ -213,7 +213,7 @@ export default function Home() {
       <section className="section" id="produtos" style={{ background: '#f7f9ff' }}>
         <div className="container">
           <h2>{s.textProductsTitle || 'Equipamentos em destaque'}</h2>
-          <p className="lead">{s.textProductsLead || 'Equipamentos prontos para a operacao da sua empresa, com suporte e gestao incluidos.'}</p>
+          <p className="lead">{s.textProductsLead || 'Equipamentos prontos para a operação da sua empresa, com suporte e gestão incluídos.'}</p>
           <div className="products">
             {(catalogHighlights.length ? catalogHighlights : (products || []).filter((p) => p.featured !== false)).map((p) => {
               const description = String(p.description || '').trim();
@@ -252,11 +252,11 @@ export default function Home() {
       <section className="section" id="contato">
         <div className="container contact-wrap">
           <div>
-            <h2>{s.textContactTitle || 'Conheca nossas solucoes e fale com nossos especialistas'}</h2>
+            <h2>{s.textContactTitle || 'Conheça nossas soluções e fale com nossos especialistas'}</h2>
             <p className="lead">
-              {s.textContactLead || 'Queremos te ajudar a solucionar os desafios na gestao de equipamentos de TI e tornar o seu dia a dia ainda mais simples. Vamos conversar?'}
+              {s.textContactLead || 'Queremos te ajudar a solucionar os desafios na gestão de equipamentos de TI e tornar o seu dia a dia ainda mais simples. Vamos conversar?'}
             </p>
-            <img src="/img/meeting.jpg" alt="Reuniao" className="contact-side" />
+            <img src="/img/meeting.jpg" alt="Reunião" className="contact-side" />
           </div>
           <form className="box-form" onSubmit={submit}>
             <div className="form-grid">
@@ -280,7 +280,7 @@ export default function Home() {
             </div>
             <label className="check">
               <input type="checkbox" name="consent" checked={form.consent} onChange={onChange} />
-              {s.textFormConsent || 'Concordo em receber conteudo educacional e promocional relacionado aos produtos e servicos.'}
+              {s.textFormConsent || 'Concordo em receber conteúdo educacional e promocional relacionado aos produtos e serviços.'}
             </label>
             <button className="btn-cta" type="submit">{s.textFormSubmit || 'Enviar'} <span>→</span></button>
             {sent && <div className="ok">{s.textFormSuccess || 'Recebemos seu contato. Um especialista vai retornar em breve.'}</div>}
@@ -301,13 +301,13 @@ export default function Home() {
             <h4>{s.textFooterInstitutional || 'Institucional'}</h4>
             <ul>
               <li><a href="#contato">{s.textAbout || 'Quem somos'}</a></li>
-              <li><a href="#contato">{s.textPrivacy || 'Politica de privacidade'}</a></li>
+              <li><a href="#contato">{s.textPrivacy || 'Política de privacidade'}</a></li>
               <li><a href="#contato">{s.textCareers || 'Trabalhe conosco'}</a></li>
               <li><a href="#avaliacoes">{s.textReviews || 'Avaliações'}</a></li>
             </ul>
           </div>
           <div>
-            <h4>{s.textFooterSolutions || 'Solucoes'}</h4>
+            <h4>{s.textFooterSolutions || 'Soluções'}</h4>
             <ul>
               {activeSolutions.map((x) => <li key={x.id}><a href="#solucoes">{x.title}</a></li>)}
             </ul>
@@ -315,8 +315,8 @@ export default function Home() {
           <div>
             <h4>{s.textFooterService || 'Atendimento'}</h4>
             <ul>
-              <li><a href="#contato">{s.textQuote || 'Solicite um orcamento'}</a></li>
-              <li><Link to="/login">{s.textSellerArea || 'Area do vendedor'}</Link></li>
+              <li><a href="#contato">{s.textQuote || 'Solicite um orçamento'}</a></li>
+              <li><Link to="/login">{s.textSellerArea || 'Área do vendedor'}</Link></li>
               <li><Link to="/login">{s.textAdminLink || 'Admin'}</Link></li>
             </ul>
           </div>
