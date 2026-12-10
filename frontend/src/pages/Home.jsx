@@ -160,20 +160,20 @@ export default function Home() {
       </header>
 
       <section className="hero" style={heroStyle}>
-        <div className="container hero-layout">
-          <div className="hero-content">
-            <h1>{s.heroTitle || 'Há 10 anos, líder em outsourcing de equipamentos de TI'}</h1>
-            <p>{s.heroSubtitle}</p>
+        <div className="container hero-content">
+          <h1>{s.heroTitle || 'Há 10 anos, líder em outsourcing de equipamentos de TI'}</h1>
+          <p>{s.heroSubtitle}</p>
+          <div className="hero-actions">
             <a className="btn-cta" href="#contato">
               {s.heroCta || 'Conte com nossas solucoes'}
               <span>→</span>
             </a>
-          </div>
-          <div className="hero-seal" role="img" aria-label="Empresa desde 2009">
-            <span className="hero-seal-top">Empresa</span>
-            <span className="hero-seal-line" aria-hidden="true" />
-            <span className="hero-seal-from">desde</span>
-            <strong className="hero-seal-year">2009</strong>
+            <div className="hero-seal" role="img" aria-label="Empresa desde 2009">
+              <span className="hero-seal-top">Empresa</span>
+              <span className="hero-seal-line" aria-hidden="true" />
+              <span className="hero-seal-from">desde</span>
+              <strong className="hero-seal-year">2009</strong>
+            </div>
           </div>
         </div>
       </section>
