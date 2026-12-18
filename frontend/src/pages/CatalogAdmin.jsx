@@ -22,7 +22,9 @@ const makeBlank = (options) => ({
   attributes: { tipo_impressao: options.printTypes[0] || 'Colorido', formato: options.formats[0] || 'A4', volume_pagina: '15000' },
 });
 
-export default function CatalogAdmin() {
+export default function CatalogAdmin({ section = 'all' } = {}) {
+  const showProducts = section !== 'options';
+  const showOptions = section !== 'products';
   const [items, setItems] = useState([]);
   const [options, setOptions] = useState(fallbackOptions);
   const [form, setForm] = useState(() => makeBlank(fallbackOptions));
@@ -137,7 +139,7 @@ export default function CatalogAdmin() {
   const categoryName = (slug) => options.categories.find((item) => item.slug === slug)?.name || slug;
 
   return <>
-    <form className="panel" onSubmit={save}>
+    {showProducts && <form className="panel" onSubmit={save}>
       <h3 style={{ marginBottom: 14 }}>{editing === null ? 'Novo equipamento' : 'Editar equipamento'}</h3>
       {message && <p className="ok" role="status" style={{ marginBottom: 12 }}>{message}</p>}
       <div className="row">
@@ -165,9 +167,9 @@ export default function CatalogAdmin() {
       {form.image && <img src={form.image} alt="Prévia do equipamento" style={{ height: 100, objectFit: 'contain', marginTop: 12 }} />}
       <label className="check"><input type="checkbox" checked={form.active !== false} onChange={(event) => setField('active', event.target.checked)} />Produto ativo</label>
       <div className="row" style={{ marginTop: 14 }}><button className="btn" type="submit">Salvar equipamento</button>{editing !== null && <button className="btn ghost" type="button" onClick={reset}>Cancelar edição</button>}</div>
-    </form>
-    <div className="panel"><h3 style={{ marginBottom: 14 }}>Equipamentos do catálogo</h3><div style={{ overflowX: 'auto' }}><table className="table"><thead><tr><th>Produto</th><th>Site</th><th>Categoria</th><th>Preço</th><th>Estado</th><th>Ações</th></tr></thead><tbody>{items.map((item) => <tr key={item.id}><td>{item.name}</td><td><button className="btn ghost" type="button" onClick={() => toggleActive(item)} title={item.active === false ? 'Mostrar este equipamento no site' : 'Ocultar este equipamento do site'}>{item.active === false ? 'Visualizar' : 'Ocultar'}</button></td><td>{categoryName(item.category)}</td><td>{item.price === null || item.price === '' || !Number.isFinite(Number(item.price)) ? 'Consulte valores' : Number(item.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>{item.active === false ? 'Oculto' : 'Visível'}</td><td><button className="btn ghost" type="button" onClick={() => edit(item)}>Editar</button> <button className="btn ghost" type="button" onClick={() => remove(item)}>Excluir</button></td></tr>)}</tbody></table></div></div>
-    <div className="panel">
+    </form>}
+    {showProducts && <div className="panel"><h3 style={{ marginBottom: 14 }}>Equipamentos do catálogo</h3><div style={{ overflowX: 'auto' }}><table className="table"><thead><tr><th>Produto</th><th>Site</th><th>Categoria</th><th>Preço</th><th>Estado</th><th>Ações</th></tr></thead><tbody>{items.map((item) => <tr key={item.id}><td>{item.name}</td><td><button className="btn ghost" type="button" onClick={() => toggleActive(item)} title={item.active === false ? 'Mostrar este equipamento no site' : 'Ocultar este equipamento do site'}>{item.active === false ? 'Visualizar' : 'Ocultar'}</button></td><td>{categoryName(item.category)}</td><td>{item.price === null || item.price === '' || !Number.isFinite(Number(item.price)) ? 'Consulte valores' : Number(item.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>{item.active === false ? 'Oculto' : 'Visível'}</td><td><button className="btn ghost" type="button" onClick={() => edit(item)}>Editar</button> <button className="btn ghost" type="button" onClick={() => remove(item)}>Excluir</button></td></tr>)}</tbody></table></div></div>}
+    {showOptions && <div className="panel">
       <h3 style={{ marginBottom: 8 }}>Categorias, formatos de papel e tipos de impressão</h3>
       <p className="admin-help">Cadastre as opções que aparecem nos filtros do site e no formulário de equipamento. As mudanças são salvas na hora.</p>
       {savingOptions && <p className="admin-help">Salvando...</p>}
@@ -197,6 +199,6 @@ export default function CatalogAdmin() {
           {options.printTypes.map((value) => <div key={value} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '6px 0', borderBottom: '1px solid #e6eaf5' }}><span>{typeLabel(value)}</span><button className="btn ghost" type="button" onClick={() => removeOption('printTypes', value)} disabled={savingOptions}>Remover</button></div>)}
         </div>
       </div>
-    </div>
+    </div>}
   </>;
 }

@@ -174,7 +174,7 @@ export default function Admin() {
   const nav = useNavigate();
   const [tab, setTab] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get('tab');
-    return ['marca', 'textos', 'solucoes', 'cores', 'seo', 'chat', 'leads', 'analytics', 'avaliacoes', 'midia', 'produtos', 'equipe', 'acesso'].includes(requested) ? requested : 'marca';
+    return ['marca', 'textos', 'solucoes', 'cores', 'seo', 'chat', 'leads', 'analytics', 'avaliacoes', 'midia', 'produtos', 'opcoes', 'equipe', 'acesso'].includes(requested) ? requested : 'marca';
   });
   const [form, setForm] = useState(settings || {});
   const [files, setFiles] = useState([]);
@@ -240,6 +240,7 @@ export default function Admin() {
         <button type="button" className={`tab-button ${tab === 'seo' ? 'active' : ''}`} onClick={() => setTab('seo')}>SEO e Google</button>
         <button type="button" className={`tab-button ${tab === 'midia' ? 'active' : ''}`} onClick={() => setTab('midia')}>Uploads</button>
         <button type="button" className={`tab-button ${tab === 'produtos' ? 'active' : ''}`} onClick={() => setTab('produtos')}>Produtos e equipamentos</button>
+        <button type="button" className={`tab-button ${tab === 'opcoes' ? 'active' : ''}`} onClick={() => setTab('opcoes')}>Categorias, formatos e tipos</button>
         <button type="button" className={`tab-button ${tab === 'equipe' ? 'active' : ''}`} onClick={() => setTab('equipe')}>Equipe</button>
         <button type="button" className={`tab-button ${tab === 'acesso' ? 'active' : ''}`} onClick={() => setTab('acesso')}>Acesso admin</button>
         <NavLink to="/vendedor">Tela cheia do atendimento</NavLink>
@@ -250,7 +251,7 @@ export default function Admin() {
       <div className="main">
         {leadFeed.notice && tab !== 'leads' && <button className="popup lead-popup lead-popup-action" type="button" onClick={() => setTab('leads')}><strong>{leadFeed.notice}</strong><span>Abrir atendimento →</span></button>}
         {leadFeed.error && tab !== 'leads' && <div className="lead-error" role="alert">Não foi possível atualizar os leads. <button type="button" onClick={leadFeed.refresh}>Tentar novamente</button></div>}
-        <h1>{({ marca: 'Painel da marca', textos: 'Textos do site', solucoes: 'Soluções', cores: 'Cores do site', seo: 'SEO e Google', chat: 'Fluxo do chat', leads: 'Leads e conversas', analytics: 'Acessos e cliques', avaliacoes: 'Aprovações de avaliações', midia: 'Biblioteca de arquivos', produtos: 'Produtos e equipamentos', equipe: 'Equipe', acesso: 'Acesso admin' })[tab]}</h1>
+        <h1>{({ marca: 'Painel da marca', textos: 'Textos do site', solucoes: 'Soluções', cores: 'Cores do site', seo: 'SEO e Google', chat: 'Fluxo do chat', leads: 'Leads e conversas', analytics: 'Acessos e cliques', avaliacoes: 'Aprovações de avaliações', midia: 'Biblioteca de arquivos', produtos: 'Produtos e equipamentos', opcoes: 'Categorias, formatos e tipos', equipe: 'Equipe', acesso: 'Acesso admin' })[tab]}</h1>
         {msg && <div className="ok" style={{ marginBottom: 12 }}>{msg}</div>}
 
         {tab === 'acesso' && (
@@ -505,7 +506,8 @@ export default function Admin() {
         )}
 
         {tab === 'solucoes' && <SolutionsAdmin />}
-        {tab === 'produtos' && <CatalogAdmin />}
+        {tab === 'produtos' && <CatalogAdmin section="products" />}
+        {tab === 'opcoes' && <CatalogAdmin section="options" />}
 
         {tab === 'equipe' && (
           <>
