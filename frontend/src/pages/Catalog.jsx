@@ -11,6 +11,9 @@ const categories = [
   { slug: 'scanners', name: 'Scanners' },
 ];
 
+const defaultOptions = { categories, formats: ['A3', 'A4'], printTypes: ['Monocromatico', 'Colorido'] };
+const typeLabel = (value) => (value === 'Monocromatico' ? 'Monocromático' : value);
+
 const emptyFilters = { type: [], format: [], volume: '' };
 const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 const hasPrice = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
@@ -60,6 +63,7 @@ export default function Catalog() {
   const [checkoutError, setCheckoutError] = useState('');
   const [customer, setCustomer] = useState({ name: '', phone: '', note: '' });
   const [catalogProducts, setCatalogProducts] = useState([]);
+  const [catalogOptions, setCatalogOptions] = useState(defaultOptions);
   const [loadError, setLoadError] = useState(false);
   const activeFilterCount = Number(Boolean(category)) + filters.type.length + filters.format.length + Number(Boolean(filters.volume));
 
@@ -75,6 +79,15 @@ export default function Catalog() {
         return product ? [{ id: product.id, name: product.name, image: product.image, price: product.price, qty: item.qty }] : [];
       }));
     }).catch(() => setLoadError(true));
+  }, []);
+  useEffect(() => {
+    api('/api/catalog-options').then((value) => setCatalogOptions({
+      ...defaultOptions,
+      ...value,
+      categories: Array.isArray(value?.categories) && value.categories.length ? value.categories : defaultOptions.categories,
+      formats: Array.isArray(value?.formats) && value.formats.length ? value.formats : defaultOptions.formats,
+      printTypes: Array.isArray(value?.printTypes) && value.printTypes.length ? value.printTypes : defaultOptions.printTypes,
+    })).catch(() => {});
   }, []);
   useEffect(() => { localStorage.setItem('grupotrevisan_cart', JSON.stringify(cart)); }, [cart]);
   useEffect(() => {
@@ -224,13 +237,13 @@ export default function Catalog() {
           <div className="catalog-filters-body" id="catalog-filters-body">
           <div className="catalog-filter-block"><h2>Categorias</h2><ul className="catalog-categories">
             <li><button type="button" className={!category ? 'active' : ''} onClick={() => setCategory('')}>Todos <span>{catalogProducts.filter((p) => p.active !== false).length}</span></button></li>
-            {categories.map((item) => <li key={item.slug}><button type="button" className={category === item.slug ? 'active' : ''} onClick={() => setCategory(item.slug)}>{item.name}<span>{catalogProducts.filter((p) => p.active !== false && p.category === item.slug).length}</span></button></li>)}
+            {catalogOptions.categories.map((item) => <li key={item.slug}><button type="button" className={category === item.slug ? 'active' : ''} onClick={() => setCategory(item.slug)}>{item.name}<span>{catalogProducts.filter((p) => p.active !== false && p.category === item.slug).length}</span></button></li>)}
           </ul></div>
           <div className="catalog-filter-block"><h2>Tipo de impressão</h2>
-            {['Monocromatico', 'Colorido'].map((value) => <label className="catalog-check" key={value}><input type="checkbox" checked={filters.type.includes(value)} onChange={() => toggleFilter('type', value)} />{value === 'Monocromatico' ? 'Monocromático' : value}</label>)}
+            {catalogOptions.printTypes.map((value) => <label className="catalog-check" key={value}><input type="checkbox" checked={filters.type.includes(value)} onChange={() => toggleFilter('type', value)} />{typeLabel(value)}</label>)}
           </div>
-          <div className="catalog-filter-block"><h2>Formato</h2>
-            {['A3', 'A4'].map((value) => <label className="catalog-check" key={value}><input type="checkbox" checked={filters.format.includes(value)} onChange={() => toggleFilter('format', value)} />{value}</label>)}
+          <div className="catalog-filter-block"><h2>Formato de papel</h2>
+            {catalogOptions.formats.map((value) => <label className="catalog-check" key={value}><input type="checkbox" checked={filters.format.includes(value)} onChange={() => toggleFilter('format', value)} />{value}</label>)}
           </div>
           <div className="catalog-filter-block"><h2>Volume de páginas por mês</h2><select className="catalog-control" value={filters.volume} onChange={(event) => setFilters({ ...filters, volume: event.target.value })}>
             <option value="">Selecione</option>{[15000, 50000, 80000, 100000, 120000, 150000].map((value) => <option key={value} value={value}>{value / 1000} mil folhas</option>)}
@@ -263,7 +276,7 @@ export default function Catalog() {
         <div className="catalog-drawer-foot"><div><span>Total</span><strong>{cartHasUnpriced ? 'Consulte valores' : money(total)}</strong></div><button className="catalog-button catalog-primary" type="button" disabled={!cart.length} onClick={() => { setDirectProduct(null); setCheckoutError(''); setCheckoutOpen(true); }}>Finalizar pelo WhatsApp</button></div>
       </aside></>}
 
-      {selected && <div className="catalog-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeProduct(); }}><div className="catalog-modal" role="dialog" aria-modal="true" aria-label={`Detalhes de ${selected.name}`}><button className="catalog-icon-button catalog-close" type="button" onClick={closeProduct} aria-label="Fechar detalhes">×</button><div className="catalog-detail"><div className="catalog-detail-media"><img src={imageFor(selected)} alt={selected.name} /></div><div><span className="catalog-card-brand">{selected.brand}</span><h2>{selected.name}</h2><div className="catalog-detail-price">{priceLabel(selected.price)} {hasPrice(selected.price) && hasPrice(selected.oldPrice) && <del>{money(Number(selected.oldPrice))}</del>}</div><p>{selected.description}</p><ul><li><strong>Tipo:</strong> {selected.attributes?.tipo_impressao}</li><li><strong>Formato:</strong> {selected.attributes?.formato}</li>{Number(selected.stock) > 0 && <li><strong>Disponível:</strong> {selected.stock} unidades</li>}</ul><div className="catalog-card-actions"><button className="catalog-button catalog-primary" type="button" onClick={() => addToCart(selected)}>Adicionar ao carrinho</button><button className="catalog-button catalog-whatsapp" type="button" onClick={() => orderProduct(selected)}>Pedir pelo WhatsApp</button></div></div></div></div></div>}
+      {selected && <div className="catalog-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeProduct(); }}><div className="catalog-modal" role="dialog" aria-modal="true" aria-label={`Detalhes de ${selected.name}`}><button className="catalog-icon-button catalog-close" type="button" onClick={closeProduct} aria-label="Fechar detalhes">×</button><div className="catalog-detail"><div className="catalog-detail-media"><img src={imageFor(selected)} alt={selected.name} /></div><div><span className="catalog-card-brand">{selected.brand}</span><h2>{selected.name}</h2><div className="catalog-detail-price">{priceLabel(selected.price)} {hasPrice(selected.price) && hasPrice(selected.oldPrice) && <del>{money(Number(selected.oldPrice))}</del>}</div><p>{selected.description}</p><ul><li><strong>Tipo:</strong> {typeLabel(selected.attributes?.tipo_impressao)}</li><li><strong>Formato:</strong> {selected.attributes?.formato}</li>{Number(selected.stock) > 0 && <li><strong>Disponível:</strong> {selected.stock} unidades</li>}</ul><div className="catalog-card-actions"><button className="catalog-button catalog-primary" type="button" onClick={() => addToCart(selected)}>Adicionar ao carrinho</button><button className="catalog-button catalog-whatsapp" type="button" onClick={() => orderProduct(selected)}>Pedir pelo WhatsApp</button></div></div></div></div></div>}
 
       {checkoutOpen && <div className="catalog-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeCheckout(); }}><div className="catalog-modal catalog-checkout" role="dialog" aria-modal="true" aria-label="Confirmar pedido"><button className="catalog-icon-button catalog-close" type="button" onClick={closeCheckout} aria-label="Fechar confirmação">×</button><h2>{directProduct ? 'Pedir equipamento' : 'Confirmar pedido'}</h2><p>{directProduct ? `${directProduct.name} — ${money(directProduct.price)}. ` : ''}Ao finalizar, abriremos o WhatsApp com o resumo do pedido para confirmação.</p><form onSubmit={checkout}><label>Nome<input className="catalog-control" required value={customer.name} onChange={(event) => setCustomer({ ...customer, name: event.target.value })} /></label><label>Telefone<input className="catalog-control" type="tel" placeholder="(11) 99999-9999" value={customer.phone} onChange={(event) => setCustomer({ ...customer, phone: event.target.value })} /></label><label>Observações<textarea className="catalog-control" rows="3" value={customer.note} onChange={(event) => setCustomer({ ...customer, note: event.target.value })} /></label>{checkoutError && <p className="catalog-error" role="alert">{checkoutError}</p>}<button className="catalog-button catalog-primary" type="submit">Enviar pelo WhatsApp</button></form></div></div>}
     </div>

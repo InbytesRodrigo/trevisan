@@ -5,7 +5,7 @@ import analytics from '../../backend/analytics.js';
 import chatFlow from '../../backend/chat-flow.js';
 import reviews from '../../backend/reviews.js';
 import { addUser, changeAdminCredentials, currentUser, login, publicUser } from '../lib/auth.mjs';
-import { defaultSettings, deleteDocument, getCatalog, getDocument, getSingleton, listAnalyticsEvents, listChatMessages, listDocuments, listVisibleChats, putDocument, putSingleton, updateChatPresence } from '../lib/store.mjs';
+import { defaultSettings, deleteDocument, getCatalog, getCatalogOptions, getDocument, getSingleton, listAnalyticsEvents, listChatMessages, listDocuments, listVisibleChats, normalizeCatalogOptions, putDocument, putSingleton, updateChatPresence } from '../lib/store.mjs';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const fail = (message, status = 400) => json({ error: message }, status);
@@ -65,6 +65,14 @@ export default async function handler(request) {
       const body = await getBody(request);
       const next = { ...current, ...body };
       await putSingleton('settings', next);
+      return json(next);
+    }
+
+    if (method === 'GET' && path === '/catalog-options') return json(await getCatalogOptions());
+    if (method === 'PUT' && path === '/catalog-options') {
+      const { error } = await permission(request, 'admin'); if (error) return error;
+      const next = normalizeCatalogOptions(await getBody(request));
+      await putSingleton('catalog-options', next);
       return json(next);
     }
 

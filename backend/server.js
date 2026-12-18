@@ -17,6 +17,30 @@ const reviews = require('./reviews');
 
 const PORT = process.env.PORT || 3001;
 const JWT_SECRET = process.env.JWT_SECRET || randomBytes(48).toString('hex');
+const defaultCatalogOptions = {
+  categories: [
+    { slug: 'impressoras', name: 'Impressoras' },
+    { slug: 'multifuncionais', name: 'Multifuncionais' },
+    { slug: 'scanners', name: 'Scanners' },
+  ],
+  formats: ['A4', 'A3'],
+  printTypes: ['Colorido', 'Monocromatico'],
+};
+
+const slugifyOption = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+function normalizeCatalogOptions(data = {}) {
+  const cleanList = (value) => (Array.isArray(value) ? value.map((item) => String(item).trim()).filter(Boolean) : []);
+  const categories = (Array.isArray(data.categories) ? data.categories : defaultCatalogOptions.categories)
+    .map((item) => (typeof item === 'string' ? { slug: slugifyOption(item), name: item.trim() } : { slug: item.slug || slugifyOption(item.name), name: String(item.name || '').trim() }))
+    .filter((item) => item.name && item.slug);
+  return {
+    categories,
+    formats: Array.isArray(data.formats) ? cleanList(data.formats) : defaultCatalogOptions.formats,
+    printTypes: Array.isArray(data.printTypes) ? cleanList(data.printTypes) : defaultCatalogOptions.printTypes,
+  };
+}
+
 const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, 'data');
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 
@@ -295,6 +319,7 @@ if (Array.isArray(existingSegments) && existingSegments.length) {
 }
 readDB('solutions', defaultSolutions);
 readDB('catalog-products', catalogDefaults);
+readDB('catalog-options', defaultCatalogOptions);
 readDB('files', []);
 readDB('chats', []);
 readDB('messages', []);
@@ -396,6 +421,16 @@ app.get('/api/products', (_req, res) => {
 
 app.get('/api/catalog-products', (_req, res) => {
   res.json(readDB('catalog-products', catalogDefaults));
+});
+
+app.get('/api/catalog-options', (_req, res) => {
+  res.json(normalizeCatalogOptions(readDB('catalog-options', defaultCatalogOptions)));
+});
+
+app.put('/api/catalog-options', auth, adminOnly, (req, res) => {
+  const next = normalizeCatalogOptions(req.body || {});
+  writeDB('catalog-options', next);
+  res.json(next);
 });
 
 app.post('/api/catalog-products', auth, adminOnly, (req, res) => {

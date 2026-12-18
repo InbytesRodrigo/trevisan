@@ -2,7 +2,35 @@ import { getDatabase } from '@netlify/database';
 import defaults from '../../backend/site-defaults.json' with { type: 'json' };
 import catalogDefaults from '../../backend/catalog-defaults.json' with { type: 'json' };
 
-const seed = { ...defaults, 'catalog-products': catalogDefaults, files: [], chats: [], messages: [], leads: [], users: [] };
+export const defaultCatalogOptions = {
+  categories: [
+    { slug: 'impressoras', name: 'Impressoras' },
+    { slug: 'multifuncionais', name: 'Multifuncionais' },
+    { slug: 'scanners', name: 'Scanners' },
+  ],
+  formats: ['A4', 'A3'],
+  printTypes: ['Colorido', 'Monocromatico'],
+};
+
+const slugifyOption = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+export function normalizeCatalogOptions(data = {}) {
+  const cleanList = (value) => (Array.isArray(value) ? value.map((item) => String(item).trim()).filter(Boolean) : []);
+  const categories = (Array.isArray(data.categories) ? data.categories : defaultCatalogOptions.categories)
+    .map((item) => (typeof item === 'string' ? { slug: slugifyOption(item), name: item.trim() } : { slug: item.slug || slugifyOption(item.name), name: String(item.name || '').trim() }))
+    .filter((item) => item.name && item.slug);
+  return {
+    categories,
+    formats: Array.isArray(data.formats) ? cleanList(data.formats) : defaultCatalogOptions.formats,
+    printTypes: Array.isArray(data.printTypes) ? cleanList(data.printTypes) : defaultCatalogOptions.printTypes,
+  };
+}
+
+export async function getCatalogOptions() {
+  return normalizeCatalogOptions(await getSingleton('catalog-options'));
+}
+
+const seed = { ...defaults, 'catalog-products': catalogDefaults, 'catalog-options': defaultCatalogOptions, files: [], chats: [], messages: [], leads: [], users: [] };
 const db = () => getDatabase();
 
 export async function getDocument(collection, id) {
